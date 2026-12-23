@@ -8,6 +8,7 @@ package com.azeem.blueprint.controller;
 import com.azeem.blueprint.etl.CsvExportService;
 import com.azeem.blueprint.model.alarm.Alarm;
 import com.azeem.blueprint.service.alarm.AlarmService;
+import com.azeem.blueprint.service.appuser.AppUserService;
 import com.azeem.blueprint.validation.BillingPeriod;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -28,9 +29,12 @@ public class AlarmController {
   private static final Logger log = LoggerFactory.getLogger(AlarmController.class);
   private final AlarmService service;
   private final CsvExportService csvExportService;
+  private final AppUserService appUserService;
 
-  public AlarmController(AlarmService service, CsvExportService csvExportService) {
+  public AlarmController(
+      AlarmService service, AppUserService appUserService, CsvExportService csvExportService) {
     this.service = service;
+    this.appUserService = appUserService;
     this.csvExportService = csvExportService;
   }
 
@@ -40,6 +44,7 @@ public class AlarmController {
       @PathVariable UUID datasetId, @BillingPeriod @PathVariable String billingPeriod) {
     log.info("GET /datasets/{}/alarms/{} called.", datasetId, billingPeriod);
     return service.getAllAlarmsInDataset(datasetId, billingPeriod);
+    // do a return service.getAllAlarmsInDataset(appUserId, datasetId, billingPeriod);
   }
 
   @Operation(summary = "Get provider-scoped alarms")
