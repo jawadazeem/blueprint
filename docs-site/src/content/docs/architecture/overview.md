@@ -70,15 +70,19 @@ flowchart TD
 
 ```
 blueprint/
-├── notification-service/     # TypeScript notification microservice (Express/MongoDB)
+├── backend/                  # Spring Boot monolith, Maven project, and Dockerfile
+├── frontend/                 # React/Vite app copied into Spring Boot static resources
+├── comp/                     # Independent auxiliary microservices and ingestion jobs
+├── infra/local/              # Local Compose configuration
+├── comp/notification-service/ # TypeScript notification microservice (Express/MongoDB)
 │   ├── src/                  # TypeScript source (server, controllers, services, models)
 │   └── public/               # Notification dashboard UI
-├── prediction-service/       # Python prediction microservice (Flask/scikit-learn)
+├── comp/prediction-service/  # Python prediction microservice (Flask/scikit-learn)
 │   ├── app.py                # Flask app with /predict endpoint
 │   └── Dockerfile
 ├── docs-site/                # This documentation site (Astro/Starlight)
 ├── scripts/                  # Docker and JAR run scripts
-└── src/main/java/com/azeem/blueprint/
+└── backend/src/main/java/com/azeem/blueprint/
     ├── client/          # HTTP clients for external services
     ├── config/          # Spring configuration beans
     ├── controller/      # REST controllers — thin layer, delegate to services

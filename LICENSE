@@ -198,7 +198,7 @@ Blueprint
 Third Party Libraries - Java
 
    This section lists the direct Maven dependencies and dependency-management
-   entries declared in pom.xml. Transitive dependencies are not enumerated here;
+   entries declared in backend/pom.xml. Transitive dependencies are not enumerated here;
    they remain governed by the license metadata distributed with their own
    artifacts.
 

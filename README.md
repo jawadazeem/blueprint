@@ -10,7 +10,7 @@ Blueprint is a microservices-based cloud billing intelligence platform that comb
 
 ## Architecture
 
-![Blueprint Architecture](images/architecture.svg)
+![Blueprint Architecture](docs/assets/architecture.svg)
 
 Four containerized services orchestrated with Docker Compose, deployed on AWS ECS behind a Cloudflare tunnel:
 
@@ -39,9 +39,11 @@ Four containerized services orchestrated with Docker Compose, deployed on AWS EC
 ## Getting Started
 
 ```bash
+cd backend
 mvn clean package        # Build
 mvn test                 # Run tests
 mvn spotless:apply       # Format (Google Java Format)
+cd ..
 ./scripts/docker/dev.sh  # Run locally with Docker
 ```
 

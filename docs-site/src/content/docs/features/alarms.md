@@ -52,7 +52,7 @@ Each payload matches the Zod schema defined in the notification microservice:
 
 ## Notification Microservice
 
-The `notification-service/` is a standalone TypeScript/Express service:
+The `comp/notification-service/` is a standalone TypeScript/Express service:
 
 - `POST /notify` — receives alarm payload, validates with Zod, dispatches via email (SES) and/or Slack, stores delivery record in MongoDB
 - `GET /notifications?limit=N` — returns recent delivery history
@@ -75,4 +75,4 @@ The monolith proxies notification history through `NotificationProxyController` 
 | `AlarmService.java` | Persistence, deduplication, notification dispatch |
 | `client/NotificationClient.java` | HTTP client for `POST /notify` |
 | `AlarmController.java` | Alarm API endpoints |
-| `notification-service/src/validation/notification.schema.ts` | Zod schema (contract source of truth) |
+| `comp/notification-service/src/validation/notification.schema.ts` | Zod schema (contract source of truth) |

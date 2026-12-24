@@ -8,13 +8,13 @@ sidebar:
 ## Development Environment
 
 ```bash
-docker compose --env-file .env -f docker-compose.dev.yml up --build
+docker compose up --build -d
 ```
 
-Services in `docker-compose.dev.yml`:
+Services in `docker-compose.yml`:
 - **PostgreSQL 16** — database
 - **LocalStack 3.0.0** — S3 and SQS emulation
-- **App** — Spring Boot monolith (built from Dockerfile)
+- **App** — Spring Boot monolith (built from `backend/Dockerfile`, with frontend assets bundled)
 - **Notification service** — Node.js/Express/MongoDB
 - **Prediction service** — Python/Flask
 - **AWS CLI setup** — creates S3 bucket, SQS queue, and S3→SQS notification bridge
@@ -22,16 +22,16 @@ Services in `docker-compose.dev.yml`:
 ### Reset Database
 
 ```bash
-docker compose -f docker-compose.dev.yml down -v
-docker compose -f docker-compose.dev.yml up --build
+docker compose down -v
+docker compose up --build -d
 ```
 
 ### Debug Logs
 
 ```bash
-docker compose -f docker-compose.dev.yml logs app
-docker compose -f docker-compose.dev.yml logs localstack
-docker compose -f docker-compose.dev.yml logs aws-cli-setup
+docker compose logs app
+docker compose logs localstack
+docker compose logs aws-cli-setup
 ```
 
 ## Production
