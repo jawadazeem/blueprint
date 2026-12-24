@@ -25,7 +25,7 @@ Blueprint forecasts future billing charges based on historical data using scikit
 
 ## Prediction Microservice
 
-The `prediction-service/` is a standalone Python/Flask service:
+The `comp/prediction-service/` is a standalone Python/Flask service:
 
 - `POST /predict` — receives historical billing data, runs scikit-learn LinearRegression, returns forecasted charges
 - Default forecast horizon: 3 periods
@@ -37,7 +37,7 @@ The `prediction-service/` is a standalone Python/Flask service:
 |------|------|
 | `PredictionController.java` | `POST /api/predictions` |
 | `PredictionService.java` | Gathers data from datasets and proxies to Python service |
-| `prediction-service/app.py` | Flask endpoint with scikit-learn linear regression |
+| `comp/prediction-service/app.py` | Flask endpoint with scikit-learn linear regression |
 | `DataPoint.java` | Historical billing data point model |
 | `PredictionRequest.java` | Request to prediction microservice |
 | `PredictionResponse.java` | Response with forecasted values |

@@ -1,5 +1,5 @@
 include:
-  - comp/multicloud-data-generator-service/docker-compose.yml
+  - infra/local/multicloud-data-generator.compose.yml
   
 services:
   # TODO: Consolidate both RAG and relational Postgres databases into one instance.
@@ -63,7 +63,7 @@ services:
       - LAMBDA_EXECUTOR=docker
       - LAMBDA_DOCKER_NETWORK=blueprint_default
     volumes:
-      - "./localstack_data:/var/lib/localstack"
+      - ./.local/localstack:/var/lib/localstack
       - "/var/run/docker.sock:/var/run/docker.sock"
     healthcheck:
       test: [ "CMD", "curl", "-f", "http://localhost:4566/_localstack/health" ]
@@ -73,7 +73,11 @@ services:
       start_period: 15s
 
   app:
-    build: .
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      additional_contexts:
+        frontend: ./frontend
     container_name: billing-app
     restart: always
     depends_on:
@@ -125,6 +129,8 @@ services:
       - KC_HOSTNAME_STRICT=false
     ports:
       - "8081:8080"
+    volumes:
+      - ./infra/local/keycloak-realm.json:/opt/keycloak/data/import/realm.json:ro
     depends_on:
       postgres-keycloak:
         condition: service_healthy
@@ -140,7 +146,7 @@ services:
       - AWS_SECRET_ACCESS_KEY=test
       - AWS_DEFAULT_REGION=us-east-1
     volumes:
-      - "./comp/multicloud-ingestion-lambda:/workspace"
+      - ./comp/multicloud-ingestion-lambda:/workspace
     entrypoint: [ "/bin/sh", "-c" ]
     command: |
       "

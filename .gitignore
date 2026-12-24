@@ -1,8 +1,8 @@
 HELP.md
+/backend/target/
 target/
 .mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+
 mvnw
 mvnw.cmd
 
@@ -48,7 +48,7 @@ app.log
 
 # Docker data volumes
 /data/
-/localstack_data/
+/.local/
 
 # Python
 __pycache__/
@@ -65,4 +65,4 @@ azeem_corp_gcp_blob_data/
 azeem_corp_azure_blob_data
 
 # Infrastructure
-keycloak-realm.json
+/infra/local/keycloak-realm.json

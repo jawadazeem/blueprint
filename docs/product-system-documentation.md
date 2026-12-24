@@ -23,13 +23,13 @@ The system consists of three services:
    - A `NotificationClient` that dispatches individual alarm payloads to the notification microservice.
    - A `PredictionService` that proxies billing data to the prediction microservice.
 
-2. **Notification Microservice** (`notification-service/`) — a Node.js/Express/TypeScript service:
+2. **Notification Microservice** (`comp/notification-service/`) — a Node.js/Express/TypeScript service:
    - Receives alarm payloads via `POST /notify` with Zod validation.
    - Delivers notifications via AWS SES email and Slack webhooks.
    - Stores notification delivery history in MongoDB.
    - Serves a notification dashboard UI (`public/`).
 
-3. **Prediction Microservice** (`prediction-service/`) — a Python/Flask service:
+3. **Prediction Microservice** (`comp/prediction-service/`) — a Python/Flask service:
    - Receives historical billing data via `POST /predict`.
    - Performs linear regression forecasting using scikit-learn.
    - Returns predicted charges for future billing periods.
@@ -80,7 +80,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    StaticUI["Static UI\nHTML/CSS/JS"] --> Controllers["Spring REST Controllers"]
+    StaticUI["React/Vite UI\nserved as static assets"] --> Controllers["Spring REST Controllers"]
     Controllers --> DatasetService["DatasetService"]
     Controllers --> BillingService["BillingQueryService"]
     Controllers --> AlarmService["AlarmService"]
@@ -109,7 +109,7 @@ flowchart LR
 
 ### Frontend Responsibilities
 
-The frontend in `src/main/resources/static` is responsible for:
+The frontend source lives in `frontend/`; its build output is served by Spring Boot from `backend/src/main/resources/static` and is responsible for:
 
 - Rendering the dashboard, login, info, and 404 pages.
 - Showing a welcome overlay on first visit and silently restoring the last READY dataset on return visits.
@@ -149,7 +149,12 @@ The Spring Boot app is responsible for:
 
 ```text
 blueprint/
-├── notification-service/
+├── backend/
+│   ├── pom.xml
+│   ├── Dockerfile
+│   └── src/main/java/com/azeem/blueprint/
+├── frontend/
+├── comp/notification-service/
 │   ├── src/
 │   │   ├── server.ts
 │   │   ├── config/
@@ -169,11 +174,11 @@ blueprint/
 │       ├── index.html
 │       ├── app.js
 │       └── style.css
-├── prediction-service/
+├── comp/prediction-service/
 │   ├── app.py
 │   ├── requirements.txt
 │   └── Dockerfile
-├── src/main/java/com/azeem/blueprint/
+├── backend/src/main/java/com/azeem/blueprint/
 │   ├── BlueprintApplication.java
 │   ├── client/
 │   │   └── NotificationClient.java
@@ -343,10 +348,10 @@ Important files:
 
 | File | Role |
 |---|---|
-| `src/main/resources/dummy-data.csv` | Bundled seed dataset. |
+| `backend/src/main/resources/dummy-data.csv` | Bundled seed dataset. |
 | `service/dataset/demo/DemoDatasetLoader.java` | Loads seed CSV. |
 | `controller/DemoController.java` | Exposes `POST /demo-dataset`. |
-| `src/main/resources/static/js/dashboard.js` | Calls `/demo-dataset` and refreshes UI. |
+| `backend/src/main/resources/static/js/dashboard.js` | Calls `/demo-dataset` and refreshes UI. |
 
 Status: implemented.
 
@@ -407,7 +412,7 @@ Important files:
 | `BillingS3Service.java` | S3 upload/download/error-log operations. |
 | `BillingEventListener.java` | `@SqsListener("billing-event-queue")`. |
 | `BillingIngestionService.java` | Parses, persists, and triggers alarms. |
-| `docker-compose.dev.yml` | Creates LocalStack S3/SQS and notification bridge. |
+| `docker-compose.yml` | Creates LocalStack S3/SQS and notification bridge. |
 
 Status: implemented for Docker/LocalStack.
 
@@ -544,7 +549,7 @@ alarm:
     high: 250000
 ```
 
-After persisting new alarms, `AlarmService` calls `notifyQuietly()`, which dispatches the alarm list to `NotificationClient`. The client sends one `POST /notify` per alarm to `${NOTIFICATION_SERVICE_URL:http://localhost:3001}`. Each payload matches the Zod schema defined in `notification-service/src/validation/notification.schema.ts`. Failures are caught and logged as `WARN` — they never propagate or roll back alarm persistence.
+After persisting new alarms, `AlarmService` calls `notifyQuietly()`, which dispatches the alarm list to `NotificationClient`. The client sends one `POST /notify` per alarm to `${NOTIFICATION_SERVICE_URL:http://localhost:3001}`. Each payload matches the Zod schema defined in `comp/notification-service/src/validation/notification.schema.ts`. Failures are caught and logged as `WARN` — they never propagate or roll back alarm persistence.
 
 Notification payload fields (matching Zod schema):
 
@@ -565,7 +570,7 @@ Important files:
 | `AlarmDetectionService.java` | Pure detection logic over billing records. |
 | `AlarmService.java` | Loads records, deduplicates, persists alarms, triggers notification. |
 | `client/NotificationClient.java` | HTTP client for `POST /notify` (one request per alarm). |
-| `notification-service/src/validation/notification.schema.ts` | Zod schema — the source of truth for the payload contract. |
+| `comp/notification-service/src/validation/notification.schema.ts` | Zod schema — the source of truth for the payload contract. |
 | `AlarmRepository.java` | Alarm queries. |
 | `AlarmController.java` | Alarm API endpoints under `/datasets/{datasetId}`. |
 
@@ -681,7 +686,7 @@ Important files:
 |---|---|
 | `PredictionController.java` | `POST /api/predictions`. |
 | `PredictionService.java` | Gathers data from datasets and proxies to Python service. |
-| `prediction-service/app.py` | Flask endpoint with scikit-learn linear regression. |
+| `comp/prediction-service/app.py` | Flask endpoint with scikit-learn linear regression. |
 | `DataPoint.java`, `PredictionRequest.java`, `PredictionResponse.java` | Domain models. |
 
 Status: implemented.
@@ -695,7 +700,7 @@ Constraints:
 
 Purpose: deliver alarm notifications via email and Slack, maintain delivery history.
 
-The notification microservice is a standalone TypeScript/Express service at `notification-service/`.
+The notification microservice is a standalone TypeScript/Express service at `comp/notification-service/`.
 
 Features:
 
@@ -715,9 +720,9 @@ Implementation:
 
 | File | Role |
 |---|---|
-| `src/main/resources/static/login.html` | Login UI. |
-| `src/main/resources/static/js/login.js` | Non-empty username/password validation, success message, redirect. |
-| `src/main/resources/static/css/login.css` | Login styling. |
+| `backend/src/main/resources/static/login.html` | Login UI. |
+| `backend/src/main/resources/static/js/login.js` | Non-empty username/password validation, success message, redirect. |
+| `backend/src/main/resources/static/css/login.css` | Login styling. |
 
 Status: demo-only.
 
@@ -1174,12 +1179,12 @@ No other scheduled jobs, worker processes, cron jobs, or async executors are pre
 
 Development:
 
-- `docker-compose.dev.yml`
+- `docker-compose.yml`
 - Postgres 16.
 - LocalStack 3.0.0 with S3 and SQS.
 - Notification microservice (Node.js).
 - Prediction microservice (Python).
-- App container built from Dockerfile.
+- App container built from `backend/Dockerfile`.
 - Inline AWS CLI setup container creates the S3 bucket, SQS queue, and S3→SQS notification bridge.
 
 Production-like:
@@ -1222,14 +1227,14 @@ Runner: self-hosted
 Recommended:
 
 ```bash
-docker compose --env-file .env -f docker-compose.dev.yml up --build
+docker compose up --build -d
 ```
 
 To reset the database (e.g. after schema changes):
 
 ```bash
-docker compose -f docker-compose.dev.yml down -v
-docker compose -f docker-compose.dev.yml up --build
+docker compose down -v
+docker compose up --build -d
 ```
 
 Development verification:
@@ -1245,9 +1250,9 @@ curl http://localhost:8080/datasets/00000000-0000-0000-0000-000000000000/summary
 Debug logs:
 
 ```bash
-docker compose -f docker-compose.dev.yml logs app
-docker compose -f docker-compose.dev.yml logs localstack
-docker compose -f docker-compose.dev.yml logs aws-cli-setup
+docker compose logs app
+docker compose logs localstack
+docker compose logs aws-cli-setup
 ```
 
 ## Known Gaps / Technical Debt

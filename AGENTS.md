@@ -13,8 +13,8 @@ natural language questions into validated PostgreSQL queries and returns plain-E
 The system consists of three services:
 
 1. **Monolith** — the Spring Boot application (Java, PostgreSQL, S3/SQS)
-2. **Notification Microservice** — TypeScript/Express/MongoDB service for alarm delivery via email and Slack (`notification-service/`)
-3. **Prediction Microservice** — Python/Flask/scikit-learn service for billing trend forecasting (`prediction-service/`)
+2. **Notification Microservice** — TypeScript/Express/MongoDB service for alarm delivery via email and Slack (`comp/notification-service/`)
+3. **Prediction Microservice** — Python/Flask/scikit-learn service for billing trend forecasting (`comp/prediction-service/`)
 
 A live version of the API is deployed on AWS at **https://blueprint.jawadazeem.com**.
 
@@ -53,23 +53,24 @@ A live version of the API is deployed on AWS at **https://blueprint.jawadazeem.c
 
 ```bash
 # Build the project
+cd backend
 mvn clean package
 
 # Run tests
 mvn test
-
-# Run with dev profile (after building) using Docker
-./scripts/docker/dev.sh
 
 # Apply code formatting (Google Java Format via Spotless)
 mvn spotless:apply
 
 # Check formatting without applying (runs automatically on validate phase)
 mvn spotless:check
+cd ..
+
+# Run with dev profile (after building) using Docker
+./scripts/docker/dev.sh
 ```
 
-> Code formatting is enforced by the Spotless Maven plugin using Google Java Format.
-> Always run `mvn spotless:apply` before committing, or the build will fail.
+> Run the Maven commands from `backend/`. Code formatting is enforced by Spotless; always run `mvn spotless:apply` before committing.
 
 ---
 
@@ -77,10 +78,15 @@ mvn spotless:check
 
 ```
 blueprint/
-├── notification-service/     # TypeScript notification microservice (Express/MongoDB)
+├── backend/                  # Spring Boot monolith, Maven project, and Dockerfile
+│   └── src/main/java/com/azeem/blueprint/
+├── frontend/                 # React/Vite UI built into Spring Boot static resources
+├── comp/                     # Independent auxiliary services and ingestion jobs
+├── infra/local/              # Local Compose configuration and Keycloak realm
+├── comp/notification-service/ # TypeScript notification microservice (Express/MongoDB)
 │   ├── src/                  # TypeScript source (server, controllers, services, models)
 │   └── public/               # Notification dashboard UI
-├── prediction-service/       # Python prediction microservice (Flask/scikit-learn)
+├── comp/prediction-service/  # Python prediction microservice (Flask/scikit-learn)
 │   ├── app.py                # Flask app with /predict endpoint
 │   └── Dockerfile
 ├── docs/                     # Product and system documentation (Markdown)
@@ -88,8 +94,13 @@ blueprint/
 │   ├── src/content/docs/     # Structured doc pages (architecture, features, api, data-model, infrastructure)
 │   └── astro.config.mjs      # Starlight config (sidebar, logo, Mermaid rendering)
 ├── scripts/                  # Docker and JAR run scripts
-├── images/                   # Architecture diagrams
-└── src/main/java/com/azeem/blueprint/
+└── docs/assets/              # Architecture diagrams
+```
+
+The notification and prediction services above live under `comp/`. The backend Java packages are under `backend/src/main/java/com/azeem/blueprint/`:
+
+```
+backend/src/main/java/com/azeem/blueprint/
     ├── client/          # HTTP clients for external services (NotificationClient)
     ├── config/          # Spring configuration beans (alarms, billing readers, caching, security, OpenAPI)
     ├── controller/      # REST controllers — thin layer, delegate to services
@@ -155,33 +166,33 @@ them via email (SES) and Slack webhooks, and maintains a MongoDB delivery log.
 These files are critical to deployment, infrastructure, or compliance and must not be changed
 without the developer explicitly asking:
 
-- `pom.xml` — dependency or build changes can break the pipeline
+- `backend/pom.xml` — dependency or build changes can break the pipeline
 - `.github/workflows/` — CI/CD pipeline; changes affect live deployments
 - `docker-compose.prod.yml` — production container configuration
-- `Dockerfile` — container build definition
-- `src/main/resources/db/changelog/` — Liquibase migrations are irreversible once applied to production
+- `backend/Dockerfile` — container build definition
+- `backend/src/main/resources/db/changelog/` — Liquibase migrations are irreversible once applied to production
 - `LICENSE` — legal document
 
 ### Be cautious with these files
 
 Changes here have broad impact across the application:
 
-- `src/main/resources/application.yaml` — environment config and secrets wiring
+- `backend/src/main/resources/application.yaml` — environment config and secrets wiring
 - Any `*Config.java` in the `config/` package — modifying beans can have wide side effects
 - `GlobalExceptionHandler.java` — changes affect all error responses across every endpoint
-- `notification-service/src/validation/notification.schema.ts` — Zod schema is the contract between monolith and notification service
+- `comp/notification-service/src/validation/notification.schema.ts` — Zod schema is the contract between monolith and notification service
 
 ### Safe areas for AI agents
 
 These areas are generally safe to work in without special caution:
 
-- `src/test/` — adding or improving tests is always welcome
-- `src/main/java/.../model/` — domain model changes are self-contained
-- `src/main/java/.../service/` — business logic, but verify callers when changing method signatures
-- `src/main/java/.../controller/` — REST layer, but don't change URL paths without checking clients
+- `backend/src/test/` — adding or improving tests is always welcome
+- `backend/src/main/java/.../model/` — domain model changes are self-contained
+- `backend/src/main/java/.../service/` — business logic, but verify callers when changing method signatures
+- `backend/src/main/java/.../controller/` — REST layer, but don't change URL paths without checking clients
 - `docs/` — documentation only
 - `docs-site/` — Starlight documentation site (independent of the Java backend)
-- `src/main/resources/static/` — frontend HTML/CSS/JS (no build step)
+- `backend/src/main/resources/static/` — frontend build output served by Spring Boot
 
 ---
 
@@ -201,8 +212,8 @@ These areas are generally safe to work in without special caution:
 
 - Unit tests use **JUnit 5 + Mockito** and run against **H2** (in-memory).
 - Do not mock the database in integration tests — use the H2 test profile instead.
-- Tests live in `src/test/java/` mirroring the main source structure.
-- Run the full test suite with `mvn test` before marking any task complete.
+- Tests live in `backend/src/test/java/` mirroring the main source structure.
+- Run the full test suite with `mvn test` from `backend/` before marking any task complete.
 
 ---
 

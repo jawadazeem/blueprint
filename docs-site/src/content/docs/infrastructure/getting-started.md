@@ -21,10 +21,12 @@ git clone https://github.com/jawadazeem/blueprint.git
 cd blueprint
 
 # Build the project
+cd backend
 mvn clean package
+cd ..
 
 # Run with Docker (recommended)
-docker compose --env-file .env -f docker-compose.dev.yml up --build
+docker compose up --build -d
 ```
 
 The dashboard will be available at `http://localhost:8080`.
@@ -33,16 +35,16 @@ The dashboard will be available at `http://localhost:8080`.
 
 ```bash
 # Build
-mvn clean package
+mvn -f backend/pom.xml clean package
 
 # Run tests
-mvn test
+mvn -f backend/pom.xml test
 
 # Apply code formatting (Google Java Format via Spotless)
-mvn spotless:apply
+mvn -f backend/pom.xml spotless:apply
 
 # Check formatting without applying
-mvn spotless:check
+mvn -f backend/pom.xml spotless:check
 ```
 
 ## Verify the Setup

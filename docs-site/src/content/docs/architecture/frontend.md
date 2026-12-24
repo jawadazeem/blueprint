@@ -7,7 +7,7 @@ sidebar:
 
 ## Overview
 
-The frontend is a static HTML/CSS/JS application served directly by Spring Boot from `src/main/resources/static`. It has no build step, package manager, client-side router, or component framework.
+The React/Vite frontend lives in `frontend/`. Its build output is copied into `backend/src/main/resources/static` and served directly by Spring Boot; the frontend is not deployed as a separate runtime service.
 
 ## Pages
 

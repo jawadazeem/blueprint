@@ -2,9 +2,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-UI_DIR="$ROOT/ui"
+UI_DIR="$ROOT/frontend"
 DIST_DIR="$UI_DIR/dist"
-STATIC_DIR="$ROOT/src/main/resources/static"
+STATIC_DIR="$ROOT/backend/src/main/resources/static"
 
 cd "$UI_DIR"
 
@@ -15,9 +15,8 @@ else
 fi
 
 rm -rf "$DIST_DIR"
-bun build ./src/main.tsx --outdir "$DIST_DIR" --target browser --minify
+bun run build
 
-rm -rf "$STATIC_DIR"
 mkdir -p "$STATIC_DIR"
 cp -a "$DIST_DIR/." "$STATIC_DIR/"
 
