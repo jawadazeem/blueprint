@@ -62,5 +62,3 @@ docker compose logs -f app
 The application is available at `http://localhost:8080`, Keycloak at `http://localhost:8081`, and the documentation site at `http://localhost:3000`. Stop the stack with `docker compose down`.
 
 For backend-only development and tests, run `mvn test` from `backend/`.
-
-Version: **v2.0.0**
