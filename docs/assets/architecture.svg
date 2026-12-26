@@ -1,369 +1,249 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 1600 960" width="1600" height="960"
-     xmlns="http://www.w3.org/2000/svg"
-     font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1030" role="img" aria-labelledby="title description" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <title id="title">Blueprint cloud architecture</title>
+  <desc id="description">Target AWS architecture for Blueprint's multi-cloud FinOps platform, showing billing ingestion, the Spring Boot application, managed data services, notification delivery, and Python Lambda services for prediction and audit.</desc>
   <defs>
-
-    <!-- Backgrounds -->
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop offset="0%"   stop-color="#080F1E"/>
-      <stop offset="100%" stop-color="#0C1728"/>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08111f"/>
+      <stop offset="1" stop-color="#0c1929"/>
     </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-      <stop offset="0%"   stop-color="#131F35"/>
-      <stop offset="100%" stop-color="#0D1829"/>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#142238"/>
+      <stop offset="1" stop-color="#0e1929"/>
     </linearGradient>
-    <linearGradient id="ecsCard" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-      <stop offset="0%"   stop-color="#152A17"/>
-      <stop offset="100%" stop-color="#0D1E0F"/>
+    <linearGradient id="application" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17301d"/>
+      <stop offset="1" stop-color="#102117"/>
     </linearGradient>
-
-    <!-- Dot grid -->
-    <pattern id="dots" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
-      <circle cx="16" cy="16" r="1" fill="#FFFFFF" opacity="0.035"/>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1" fill="#ffffff" opacity=".035"/>
     </pattern>
-
-    <!-- Arrow markers -->
-    <marker id="arr-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6 Z" fill="#FF9900"/>
-    </marker>
-    <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6 Z" fill="#4FC3F7"/>
-    </marker>
-    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6 Z" fill="#7986CB"/>
-    </marker>
-    <marker id="arr-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6 Z" fill="#26A69A"/>
-    </marker>
-    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6 Z" fill="#FFB300"/>
-    </marker>
-    <marker id="arr-coral" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6 Z" fill="#EF5350"/>
-    </marker>
-    <marker id="arr-gray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6 Z" fill="#8B949E"/>
-    </marker>
-
-    <!-- Filters -->
-    <filter id="shadow" x="-12%" y="-12%" width="124%" height="136%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#000000" flood-opacity=".38"/>
     </filter>
-    <filter id="ecsGlow" x="-8%" y="-5%" width="116%" height="116%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
-      <feFlood flood-color="#6DB33F" flood-opacity="0.18" result="color"/>
-      <feComposite in="color" in2="blur" operator="in" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#ff9900"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#76c442"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#55b9f3"/>
+    </marker>
+    <marker id="arrow-violet" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#9b8cff"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#36b8a5"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#8796a8"/>
+    </marker>
+    <style>
+      .eyebrow{font-size:10px;font-weight:700;letter-spacing:1.35px}
+      .heading{font-size:17px;font-weight:700;fill:#f4f7fc}
+      .body{font-size:12px;fill:#c5d0df}
+      .muted{font-size:11px;fill:#8fa1b5}
+      .fine{font-size:10px;fill:#91a2b5}
+      .flow{font-size:10px;font-weight:600}
+      .card{fill:url(#card);stroke-width:1}
+    </style>
   </defs>
 
-  <!-- ── BACKGROUND ─────────────────────────────────────────────── -->
-  <rect width="1600" height="960" fill="url(#bg)"/>
-  <rect width="1600" height="960" fill="url(#dots)"/>
+  <rect width="1800" height="1030" fill="url(#background)"/>
+  <rect width="1800" height="1030" fill="url(#grid)"/>
 
-  <!-- Faint column separators -->
-  <line x1="346" y1="88" x2="346" y2="560" stroke="#FFFFFF" stroke-width="0.4" stroke-opacity="0.06"/>
-  <line x1="706" y1="88" x2="706" y2="560" stroke="#FFFFFF" stroke-width="0.4" stroke-opacity="0.06"/>
-  <line x1="1016" y1="88" x2="1016" y2="560" stroke="#FFFFFF" stroke-width="0.4" stroke-opacity="0.06"/>
+  <text x="900" y="46" text-anchor="middle" font-size="26" font-weight="750" fill="#f3f6fc" letter-spacing=".25">Blueprint | Cloud FinOps Intelligence Platform</text>
+  <text x="900" y="73" text-anchor="middle" font-size="12" fill="#93a6bc" letter-spacing="1.1">TARGET AWS ARCHITECTURE · CLOUD MIGRATION IN PROGRESS</text>
+  <line x1="570" y1="91" x2="1230" y2="91" stroke="#ffffff" stroke-opacity=".14"/>
 
-  <!-- ── TITLE ────────────────────────────────────────────────────── -->
-  <text x="800" y="44" text-anchor="middle" font-size="23" font-weight="700"
-        fill="#F0F4FF" letter-spacing="0.4">Blueprint — Cloud FinOps Intelligence Platform · Architecture</text>
-  <text x="800" y="66" text-anchor="middle" font-size="11.5" fill="#4A637D" letter-spacing="0.4">
-    Spring Boot 3.5 · Java 25 · FastAPI Microservices · Google Gemini AI · AWS
-  </text>
-  <line x1="300" y1="76" x2="1300" y2="76" stroke="#FFFFFF" stroke-width="0.3" stroke-opacity="0.12"/>
+  <rect x="300" y="122" width="1150" height="837" rx="22" fill="#0b1524" fill-opacity=".52" stroke="#64748b" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="8 6"/>
+  <rect x="326" y="108" width="218" height="29" rx="14" fill="#18263a" stroke="#70829a" stroke-opacity=".55"/>
+  <circle cx="344" cy="122.5" r="4" fill="#ff9900"/>
+  <text x="358" y="127" class="eyebrow" fill="#dbe4ef">AWS CLOUD · TARGET</text>
 
+  <text x="42" y="125" class="eyebrow" fill="#8396ab">PLATFORM USERS &amp; INPUTS</text>
+  <text x="1490" y="125" class="eyebrow" fill="#8396ab">EXTERNAL INTEGRATIONS</text>
 
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <!--  ARROWS  (drawn before cards so cards sit on top)            -->
-  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- Data and request flows sit behind the service cards. -->
+  <path d="M150 280V320" fill="none" stroke="#55b9f3" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M260 575H286V300H330" fill="none" stroke="#ff9900" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M452 395V475" fill="none" stroke="#ff9900" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M575 550H635" fill="none" stroke="#ff9900" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M1000 315H1050" fill="none" stroke="#55b9f3" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M1000 545H1050" fill="none" stroke="#36b8a5" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M980 220V170H1465V285H1490" fill="none" stroke="#9b8cff" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-violet)"/>
+  <path d="M1405 555H1490" fill="none" stroke="#36b8a5" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M724 650V710" fill="none" stroke="#ffb629" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M908 650V680H1224V710" fill="none" stroke="#f06b68" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M260 390H286V435H610V455H635" fill="none" stroke="#55b9f3" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M260 830H284V932H325" fill="none" stroke="#8796a8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-gray)"/>
+  <text x="164" y="306" class="flow" fill="#55b9f3">HTTPS</text>
+  <text x="463" y="444" class="flow" fill="#ff9900">S3 event</text>
+  <text x="605" y="538" text-anchor="middle" class="flow" fill="#ff9900">SQS</text>
+  <text x="1025" y="305" text-anchor="middle" class="flow" fill="#55b9f3">JPA</text>
+  <text x="1025" y="535" text-anchor="middle" class="flow" fill="#36b8a5">POST /notify</text>
+  <text x="1195" y="162" text-anchor="middle" class="flow" fill="#9b8cff">Gemini API</text>
+  <text x="1448" y="545" text-anchor="middle" class="flow" fill="#36b8a5">Deliver</text>
+  <text x="738" y="693" class="flow" fill="#ffb629">Invoke</text>
+  <text x="1084" y="673" text-anchor="middle" class="flow" fill="#f06b68">Invoke</text>
 
-  <!-- 1. S3 → SQS (vertical) -->
-  <line x1="187" y1="248" x2="187" y2="277"
-        stroke="#FF9900" stroke-width="1.8" marker-end="url(#arr-orange)"/>
-
-  <!-- 2. SQS → Spring Boot (curved right) -->
-  <path d="M316,348 C348,348 356,336 372,336"
-        stroke="#FF9900" stroke-width="1.8" fill="none" marker-end="url(#arr-orange)"/>
-
-  <!-- 3. Spring Boot → PostgreSQL (right) -->
-  <line x1="676" y1="180" x2="732" y2="180"
-        stroke="#4FC3F7" stroke-width="1.8" marker-end="url(#arr-blue)"/>
-
-  <!-- 4. Spring Boot → PGVector (right) -->
-  <line x1="676" y1="340" x2="732" y2="340"
-        stroke="#7986CB" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
-
-  <!-- 5. Spring Boot → Notification Service (right, via databases) -->
-  <path d="M986,180 Q1010,180 1042,180"
-        stroke="#4FC3F7" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
-
-  <!-- 6. Notification → Delivery Channels (down) -->
-  <line x1="1170" y1="285" x2="1170" y2="307"
-        stroke="#26A69A" stroke-width="1.8" marker-end="url(#arr-teal)"/>
-
-  <!-- 7. Spring Boot → Prediction (down) -->
-  <line x1="440" y1="545" x2="440" y2="597"
-        stroke="#FFB300" stroke-width="1.8" marker-end="url(#arr-amber)"/>
-
-  <!-- 8. Spring Boot → Audit (down) -->
-  <line x1="560" y1="545" x2="560" y2="597"
-        stroke="#EF5350" stroke-width="1.8" marker-end="url(#arr-coral)"/>
-
-  <!-- 9. CI/CD → Spring Boot (dashed, left) -->
-  <path d="M798,680 C740,680 700,520 676,500"
-        stroke="#8B949E" stroke-width="1.8" stroke-dasharray="6,3" fill="none"
-        marker-end="url(#arr-gray)"/>
-
-
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <!--  ARROW LABELS                                                 -->
-  <!-- ══════════════════════════════════════════════════════════════ -->
-
-  <!-- 1. S3 → SQS -->
-  <rect x="150" y="253" width="74" height="17" rx="3" fill="#080F1E" fill-opacity="0.85"/>
-  <text x="187" y="265" text-anchor="middle" font-size="9" fill="#FF9900">S3 Event</text>
-
-  <!-- 2. SQS → Spring Boot -->
-  <rect x="302" y="321" width="90" height="17" rx="3" fill="#080F1E" fill-opacity="0.85"/>
-  <text x="347" y="333" text-anchor="middle" font-size="9" fill="#FF9900">@SqsListener</text>
-
-  <!-- 3. Spring Boot → PostgreSQL -->
-  <rect x="678" y="167" width="76" height="17" rx="3" fill="#080F1E" fill-opacity="0.85"/>
-  <text x="716" y="179" text-anchor="middle" font-size="9" fill="#4FC3F7">JPA / Liquibase</text>
-
-  <!-- 4. Spring Boot → PGVector -->
-  <rect x="678" y="327" width="74" height="17" rx="3" fill="#080F1E" fill-opacity="0.85"/>
-  <text x="715" y="339" text-anchor="middle" font-size="9" fill="#7986CB">Embeddings</text>
-
-  <!-- 5. PostgreSQL → Notification -->
-  <rect x="988" y="167" width="74" height="17" rx="3" fill="#080F1E" fill-opacity="0.85"/>
-  <text x="1025" y="179" text-anchor="middle" font-size="9" fill="#4FC3F7">POST /notify</text>
-
-  <!-- 6. Notification → Delivery -->
-  <rect x="1132" y="289" width="52" height="17" rx="3" fill="#080F1E" fill-opacity="0.85"/>
-  <text x="1158" y="301" text-anchor="middle" font-size="9" fill="#26A69A">Deliver</text>
-
-  <!-- 7. Spring Boot → Prediction -->
-  <rect x="390" y="560" width="100" height="17" rx="3" fill="#080F1E" fill-opacity="0.85"/>
-  <text x="440" y="572" text-anchor="middle" font-size="9" fill="#FFB300">Historical Data</text>
-
-  <!-- 8. Spring Boot → Audit -->
-  <rect x="510" y="560" width="100" height="17" rx="3" fill="#080F1E" fill-opacity="0.85"/>
-  <text x="560" y="572" text-anchor="middle" font-size="9" fill="#EF5350">Billing Records</text>
-
-  <!-- 9. CI/CD → Spring Boot -->
-  <rect x="700" y="587" width="96" height="17" rx="3" fill="#080F1E" fill-opacity="0.85"/>
-  <text x="748" y="599" text-anchor="middle" font-size="9" fill="#8B949E">Deploy → ECS</text>
-
-
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <!--  CARDS                                                        -->
-  <!-- ══════════════════════════════════════════════════════════════ -->
-
-  <!-- ── S3 Bucket ────────────────────────────────────────────── -->
   <g filter="url(#shadow)">
-    <rect x="62" y="100" width="252" height="143" rx="10"
-          fill="url(#card)" stroke="#FF9900" stroke-width="0.8" stroke-opacity="0.35"/>
-    <rect x="62" y="100" width="5" height="143" rx="2.5" fill="#FF9900"/>
-    <text x="82" y="125" font-size="9"   fill="#FF9900" font-weight="600" letter-spacing="1.2">AWS S3</text>
-    <text x="82" y="148" font-size="14.5" fill="#F5F5F5" font-weight="700">S3 Buckets</text>
-    <text x="82" y="166" font-size="10"  fill="#607D8B">cloud-billing · trace-knowledge</text>
-    <line x1="82" y1="177" x2="304" y2="177" stroke="#FF9900" stroke-width="0.4" stroke-opacity="0.25"/>
-    <text x="82" y="194" font-size="10.5" fill="#90A4AE">CSV billing datasets (pre-signed URL)</text>
-    <text x="82" y="211" font-size="10.5" fill="#90A4AE">PDF report storage · Knowledge files</text>
-    <text x="82" y="233" font-size="8.5" fill="#FF9900" opacity="0.6">aws.amazon.com/s3</text>
+    <rect x="40" y="158" width="220" height="122" rx="13" class="card" stroke="#55b9f3" stroke-opacity=".55"/>
+    <rect x="40" y="158" width="5" height="122" rx="2.5" fill="#55b9f3"/>
+    <text x="62" y="185" class="eyebrow" fill="#55b9f3">CLIENT ACCESS</text>
+    <text x="62" y="213" class="heading">Web app &amp; API</text>
+    <text x="62" y="237" class="body">HTTPS · REST API requests</text>
+    <text x="62" y="259" class="muted">Blueprint FinOps workspace</text>
   </g>
 
-  <!-- ── SQS Queues ─────────────────────────────────────────────── -->
   <g filter="url(#shadow)">
-    <rect x="62" y="280" width="252" height="135" rx="10"
-          fill="url(#card)" stroke="#FF9900" stroke-width="0.8" stroke-opacity="0.35"/>
-    <rect x="62" y="280" width="5" height="135" rx="2.5" fill="#FF9900"/>
-    <text x="82" y="305" font-size="9"   fill="#FF9900" font-weight="600" letter-spacing="1.2">AWS SQS</text>
-    <text x="82" y="328" font-size="14.5" fill="#F5F5F5" font-weight="700">SQS Queues</text>
-    <text x="82" y="346" font-size="10"  fill="#607D8B">Event-Driven Message Buffer</text>
-    <line x1="82" y1="357" x2="304" y2="357" stroke="#FF9900" stroke-width="0.4" stroke-opacity="0.25"/>
-    <text x="82" y="374" font-size="10.5" fill="#90A4AE">billing-event-queue → CSV ingestion</text>
-    <text x="82" y="391" font-size="10.5" fill="#90A4AE">knowledge-event-queue → RAG sync</text>
-    <text x="82" y="407" font-size="8.5" fill="#FF9900" opacity="0.6">aws.amazon.com/sqs</text>
+    <rect x="40" y="320" width="220" height="125" rx="13" class="card" stroke="#55b9f3" stroke-opacity=".55"/>
+    <rect x="40" y="320" width="5" height="125" rx="2.5" fill="#55b9f3"/>
+    <text x="62" y="348" class="eyebrow" fill="#55b9f3">EDGE ROUTING</text>
+    <text x="62" y="377" class="heading">Cloudflare Tunnel</text>
+    <text x="62" y="401" class="body">blueprint.jawadazeem.com</text>
+    <text x="62" y="424" class="muted">Origin access without public ports</text>
   </g>
 
-  <!-- ── Spring Boot Application (main card with glow) ────────── -->
-  <g filter="url(#ecsGlow)">
-    <rect x="372" y="100" width="304" height="440" rx="10"
-          fill="url(#ecsCard)" stroke="#6DB33F" stroke-width="1.6" stroke-opacity="0.65"/>
-    <rect x="372" y="100" width="304" height="440" rx="10"
-          fill="none" stroke="#6DB33F" stroke-width="8" stroke-opacity="0.07"/>
-    <rect x="372" y="100" width="5" height="440" rx="2.5" fill="#6DB33F"/>
-
-    <text x="393" y="127" font-size="9" fill="#6DB33F" font-weight="600" letter-spacing="1.1">AWS ECS · CONTAINERIZED COMPUTE</text>
-    <text x="393" y="151" font-size="15.5" fill="#F5F5F5" font-weight="700">Spring Boot Application</text>
-    <text x="393" y="169" font-size="10.5" fill="#81C784">Java 25 · Spring Boot 3.5 · JPA · Liquibase</text>
-    <line x1="393" y1="182" x2="662" y2="182" stroke="#6DB33F" stroke-width="0.4" stroke-opacity="0.35"/>
-
-    <text x="393" y="204" font-size="9" fill="#4CAF50" font-weight="600" letter-spacing="0.8">INGESTION PIPELINE</text>
-    <text x="393" y="223" font-size="10.5" fill="#B0BEC5">• @SqsListener consumes S3 key</text>
-    <text x="393" y="241" font-size="10.5" fill="#B0BEC5">• Streams CSV directly via S3Client</text>
-    <text x="393" y="259" font-size="10.5" fill="#B0BEC5">• ETL — Extract → Transform → Load</text>
-    <text x="393" y="277" font-size="10.5" fill="#B0BEC5">• Persists BillingRecords to RDS</text>
-
-    <line x1="393" y1="293" x2="662" y2="293" stroke="#6DB33F" stroke-width="0.4" stroke-opacity="0.35"/>
-    <text x="393" y="314" font-size="9" fill="#4CAF50" font-weight="600" letter-spacing="0.8">ALARM DETECTION ENGINE</text>
-    <text x="393" y="333" font-size="10.5" fill="#B0BEC5">• Provider / Individual / Account thresholds</text>
-    <text x="393" y="351" font-size="10.5" fill="#B0BEC5">• Deduplication via deterministic key</text>
-    <text x="393" y="369" font-size="10.5" fill="#B0BEC5">• POST /notify → Notification Service</text>
-
-    <line x1="393" y1="385" x2="662" y2="385" stroke="#6DB33F" stroke-width="0.4" stroke-opacity="0.35"/>
-    <text x="393" y="406" font-size="9" fill="#4CAF50" font-weight="600" letter-spacing="0.8">TRACE — AI FINOPS AGENT</text>
-    <text x="393" y="425" font-size="10.5" fill="#B0BEC5">• Natural language → SQL (Gemini 2.5 Flash)</text>
-    <text x="393" y="443" font-size="10.5" fill="#B0BEC5">• JSQLParser validation · read-only execution</text>
-    <text x="393" y="461" font-size="10.5" fill="#B0BEC5">• RAG with org context via PGVector</text>
-    <text x="393" y="479" font-size="10.5" fill="#B0BEC5">• Explainability layer over billing data</text>
-
-    <line x1="393" y1="496" x2="662" y2="496" stroke="#6DB33F" stroke-width="0.4" stroke-opacity="0.35"/>
-    <text x="393" y="516" font-size="9" fill="#4CAF50" font-weight="600" letter-spacing="0.8">ROUTING</text>
-    <text x="393" y="532" font-size="8.5" fill="#6DB33F" opacity="0.6">Cloudflare Tunnel → blueprint.jawadazeem.com</text>
-  </g>
-
-  <!-- ── PostgreSQL Database ─────────────────────────────────────── -->
   <g filter="url(#shadow)">
-    <rect x="734" y="100" width="252" height="150" rx="10"
-          fill="url(#card)" stroke="#527FFF" stroke-width="0.8" stroke-opacity="0.35"/>
-    <rect x="734" y="100" width="5" height="150" rx="2.5" fill="#527FFF"/>
-    <text x="754" y="125" font-size="9"   fill="#7986CB" font-weight="600" letter-spacing="1.2">AWS RDS</text>
-    <text x="754" y="148" font-size="14.5" fill="#F5F5F5" font-weight="700">PostgreSQL Database</text>
-    <text x="754" y="166" font-size="10"  fill="#607D8B">Managed Relational Database</text>
-    <line x1="754" y1="177" x2="976" y2="177" stroke="#527FFF" stroke-width="0.4" stroke-opacity="0.25"/>
-    <text x="754" y="194" font-size="10.5" fill="#90A4AE">Datasets · BillingRecords · Alarms</text>
-    <text x="754" y="211" font-size="10.5" fill="#90A4AE">Schema versioned via Liquibase</text>
-    <text x="754" y="228" font-size="10.5" fill="#90A4AE">Credentials via Secrets Manager</text>
-    <text x="754" y="242" font-size="8.5" fill="#7986CB" opacity="0.6">aws.amazon.com/rds</text>
+    <rect x="40" y="500" width="220" height="155" rx="13" class="card" stroke="#ff9900" stroke-opacity=".55"/>
+    <rect x="40" y="500" width="5" height="155" rx="2.5" fill="#ff9900"/>
+    <text x="62" y="528" class="eyebrow" fill="#ff9900">MULTI-CLOUD BILLING</text>
+    <text x="62" y="558" class="heading">AWS · Azure · GCP</text>
+    <text x="62" y="584" class="body">Cost exports and billing data</text>
+    <text x="62" y="608" class="muted">Uploaded datasets / connected accounts</text>
+    <text x="62" y="633" class="fine">Normalized into a common FinOps model</text>
   </g>
 
-  <!-- ── PGVector ──────────────────────────────────────────────── -->
   <g filter="url(#shadow)">
-    <rect x="734" y="280" width="252" height="130" rx="10"
-          fill="url(#card)" stroke="#7986CB" stroke-width="0.8" stroke-opacity="0.35"/>
-    <rect x="734" y="280" width="5" height="130" rx="2.5" fill="#7986CB"/>
-    <text x="754" y="305" font-size="9"   fill="#7986CB" font-weight="600" letter-spacing="1.2">VECTOR DATABASE</text>
-    <text x="754" y="328" font-size="14.5" fill="#F5F5F5" font-weight="700">PGVector</text>
-    <text x="754" y="346" font-size="10"  fill="#607D8B">Embedding Store for RAG</text>
-    <line x1="754" y1="357" x2="976" y2="357" stroke="#7986CB" stroke-width="0.4" stroke-opacity="0.25"/>
-    <text x="754" y="374" font-size="10.5" fill="#90A4AE">Org context document embeddings</text>
-    <text x="754" y="391" font-size="10.5" fill="#90A4AE">Gemini embedding-001 (768 dims)</text>
-    <text x="754" y="403" font-size="8.5" fill="#7986CB" opacity="0.6">pgvector · postgresql extension</text>
+    <rect x="40" y="770" width="220" height="125" rx="13" class="card" stroke="#8796a8" stroke-opacity=".55"/>
+    <rect x="40" y="770" width="5" height="125" rx="2.5" fill="#8796a8"/>
+    <text x="62" y="798" class="eyebrow" fill="#aab7c6">DELIVERY PIPELINE</text>
+    <text x="62" y="827" class="heading">GitHub Actions</text>
+    <text x="62" y="851" class="body">Build, test &amp; publish images</text>
+    <text x="62" y="874" class="muted">Deploy application to ECS</text>
   </g>
 
-  <!-- ── Notification Service ───────────────────────────────────── -->
   <g filter="url(#shadow)">
-    <rect x="1044" y="100" width="254" height="180" rx="10"
-          fill="url(#card)" stroke="#3178C6" stroke-width="0.8" stroke-opacity="0.45"/>
-    <rect x="1044" y="100" width="5" height="180" rx="2.5" fill="#3178C6"/>
-    <!-- TS badge pill -->
-    <rect x="1247" y="109" width="40" height="20" rx="5" fill="#3178C6"/>
-    <text x="1267" y="123" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">TS</text>
-
-    <text x="1064" y="126" font-size="9"   fill="#64B5F6" font-weight="600" letter-spacing="1.2">NODE.JS MICROSERVICE</text>
-    <text x="1064" y="149" font-size="14.5" fill="#F5F5F5" font-weight="700">Notification Service</text>
-    <text x="1064" y="167" font-size="10"  fill="#607D8B">Express · TypeScript · MongoDB · SES</text>
-    <line x1="1064" y1="178" x2="1288" y2="178" stroke="#3178C6" stroke-width="0.4" stroke-opacity="0.3"/>
-    <text x="1064" y="195" font-size="10.5" fill="#90A4AE">• POST /notify — alarm payload</text>
-    <text x="1064" y="213" font-size="10.5" fill="#90A4AE">• Routes: Email (SES), Slack</text>
-    <text x="1064" y="231" font-size="10.5" fill="#90A4AE">• Notification history &amp; retry (Mongo)</text>
-    <text x="1064" y="249" font-size="10.5" fill="#90A4AE">• Typed: AlarmNotificationPayload</text>
-    <text x="1064" y="272" font-size="8.5" fill="#64B5F6" opacity="0.6">comp/notification-service</text>
+    <rect x="330" y="220" width="245" height="175" rx="13" class="card" stroke="#ff9900" stroke-opacity=".6"/>
+    <rect x="330" y="220" width="5" height="175" rx="2.5" fill="#ff9900"/>
+    <text x="352" y="249" class="eyebrow" fill="#ff9900">OBJECT STORAGE · S3</text>
+    <text x="352" y="279" class="heading">Billing &amp; knowledge</text>
+    <text x="352" y="307" class="body">Billing datasets · PDFs</text>
+    <text x="352" y="330" class="body">Trace knowledge documents</text>
+    <line x1="352" y1="346" x2="553" y2="346" stroke="#ff9900" stroke-opacity=".28"/>
+    <text x="352" y="370" class="muted">Pre-signed upload · durable files</text>
   </g>
 
-  <!-- ── Delivery Channels ─────────────────────────────────────── -->
   <g filter="url(#shadow)">
-    <rect x="1044" y="310" width="254" height="100" rx="10"
-          fill="url(#card)" stroke="#26A69A" stroke-width="0.8" stroke-opacity="0.35"/>
-    <rect x="1044" y="310" width="5" height="100" rx="2.5" fill="#26A69A"/>
-    <text x="1064" y="336" font-size="9"   fill="#4DB6AC" font-weight="600" letter-spacing="1.2">DELIVERY CHANNELS</text>
-    <text x="1064" y="359" font-size="14.5" fill="#F5F5F5" font-weight="700">Notifications</text>
-    <line x1="1064" y1="370" x2="1288" y2="370" stroke="#26A69A" stroke-width="0.4" stroke-opacity="0.3"/>
-    <text x="1068" y="390" font-size="11" fill="#B0BEC5">Email Alerts (SES) · Slack Webhooks</text>
-    <text x="1064" y="404" font-size="8.5" fill="#4DB6AC" opacity="0.6">Severity · scope · department</text>
+    <rect x="330" y="475" width="245" height="150" rx="13" class="card" stroke="#ff9900" stroke-opacity=".6"/>
+    <rect x="330" y="475" width="5" height="150" rx="2.5" fill="#ff9900"/>
+    <text x="352" y="504" class="eyebrow" fill="#ff9900">EVENT BUFFER · SQS</text>
+    <text x="352" y="534" class="heading">Ingestion queues</text>
+    <text x="352" y="562" class="body">S3 object-created events</text>
+    <text x="352" y="585" class="body">Billing &amp; knowledge workflows</text>
+    <text x="352" y="610" class="muted">Decoupled, asynchronous processing</text>
   </g>
 
-
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <!--  BOTTOM ROW — Python Microservices + CI/CD                    -->
-  <!-- ══════════════════════════════════════════════════════════════ -->
-
-  <!-- Faint horizontal separator -->
-  <line x1="62" y1="580" x2="1298" y2="580" stroke="#FFFFFF" stroke-width="0.3" stroke-opacity="0.08"/>
-
-  <!-- ── Prediction Service ─────────────────────────────────────── -->
   <g filter="url(#shadow)">
-    <rect x="62" y="600" width="310" height="168" rx="10"
-          fill="url(#card)" stroke="#FFB300" stroke-width="0.8" stroke-opacity="0.45"/>
-    <rect x="62" y="600" width="5" height="168" rx="2.5" fill="#FFB300"/>
-    <!-- Python badge -->
-    <rect x="326" y="609" width="36" height="20" rx="5" fill="#FFB300"/>
-    <text x="344" y="623" text-anchor="middle" font-size="10" font-weight="700" fill="#1A1A1A">PY</text>
-
-    <text x="82" y="626" font-size="9"   fill="#FFB300" font-weight="600" letter-spacing="1.2">PYTHON MICROSERVICE</text>
-    <text x="82" y="649" font-size="14.5" fill="#F5F5F5" font-weight="700">Prediction Service</text>
-    <text x="82" y="667" font-size="10"  fill="#607D8B">FastAPI · scikit-learn · NumPy · Pandas</text>
-    <line x1="82" y1="678" x2="362" y2="678" stroke="#FFB300" stroke-width="0.4" stroke-opacity="0.3"/>
-    <text x="82" y="695" font-size="10.5" fill="#90A4AE">• POST /predict — billing → forecast</text>
-    <text x="82" y="713" font-size="10.5" fill="#90A4AE">• LinearRegression over billing periods</text>
-    <text x="82" y="731" font-size="10.5" fill="#90A4AE">• Projects future spend (3 periods)</text>
-    <text x="82" y="758" font-size="8.5" fill="#FFB300" opacity="0.6">comp/prediction-service · port 5000</text>
+    <rect x="635" y="220" width="365" height="430" rx="15" fill="url(#application)" stroke="#76c442" stroke-width="1.5" stroke-opacity=".8"/>
+    <rect x="635" y="220" width="6" height="430" rx="3" fill="#76c442"/>
+    <text x="660" y="250" class="eyebrow" fill="#8bd35d">APPLICATION COMPUTE · ECS</text>
+    <text x="660" y="282" class="heading" font-size="19">Spring Boot application</text>
+    <text x="660" y="306" class="body" fill="#a9d894">Java 25 · Spring Boot 3.5</text>
+    <line x1="660" y1="323" x2="975" y2="323" stroke="#76c442" stroke-opacity=".35"/>
+    <text x="660" y="350" class="eyebrow" fill="#8bd35d">DATA INGESTION &amp; FINOPS API</text>
+    <text x="660" y="374" class="body">SQS listener streams S3 billing files</text>
+    <text x="660" y="397" class="body">ETL · datasets · query &amp; export APIs</text>
+    <line x1="660" y1="414" x2="975" y2="414" stroke="#76c442" stroke-opacity=".25"/>
+    <text x="660" y="441" class="eyebrow" fill="#8bd35d">ALARM ENGINE</text>
+    <text x="660" y="465" class="body">Threshold detection &amp; deduplication</text>
+    <text x="660" y="488" class="body">Dispatches alerts to notification service</text>
+    <line x1="660" y1="505" x2="975" y2="505" stroke="#76c442" stroke-opacity=".25"/>
+    <text x="660" y="532" class="eyebrow" fill="#8bd35d">TRACE · AI FINOPS AGENT</text>
+    <text x="660" y="556" class="body">Gemini natural language → guarded SQL</text>
+    <text x="660" y="579" class="body">Read-only execution · JSQLParser validation</text>
+    <text x="660" y="602" class="body">Organization context retrieval via PGVector</text>
+    <text x="660" y="632" class="muted">REST API · alarms · reports · predictions · audit</text>
   </g>
 
-  <!-- ── Audit Service ──────────────────────────────────────────── -->
   <g filter="url(#shadow)">
-    <rect x="430" y="600" width="310" height="168" rx="10"
-          fill="url(#card)" stroke="#EF5350" stroke-width="0.8" stroke-opacity="0.45"/>
-    <rect x="430" y="600" width="5" height="168" rx="2.5" fill="#EF5350"/>
-    <!-- Python badge -->
-    <rect x="694" y="609" width="36" height="20" rx="5" fill="#EF5350"/>
-    <text x="712" y="623" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">PY</text>
-
-    <text x="450" y="626" font-size="9"   fill="#EF5350" font-weight="600" letter-spacing="1.2">PYTHON MICROSERVICE</text>
-    <text x="450" y="649" font-size="14.5" fill="#F5F5F5" font-weight="700">Audit Service</text>
-    <text x="450" y="667" font-size="10"  fill="#607D8B">FastAPI · Pydantic</text>
-    <line x1="450" y1="678" x2="730" y2="678" stroke="#EF5350" stroke-width="0.4" stroke-opacity="0.3"/>
-    <text x="450" y="695" font-size="10.5" fill="#90A4AE">• POST /audit — scans billing records</text>
-    <text x="450" y="713" font-size="10.5" fill="#90A4AE">• Duplicate charge detection (Counter)</text>
-    <text x="450" y="731" font-size="10.5" fill="#90A4AE">• Returns findings + severity + excess $</text>
-    <text x="450" y="758" font-size="8.5" fill="#EF5350" opacity="0.6">comp/audit-service · port 5001</text>
+    <rect x="1050" y="220" width="355" height="190" rx="13" class="card" stroke="#55b9f3" stroke-opacity=".65"/>
+    <rect x="1050" y="220" width="5" height="190" rx="2.5" fill="#55b9f3"/>
+    <text x="1073" y="250" class="eyebrow" fill="#55b9f3">MANAGED DATA · AMAZON RDS</text>
+    <text x="1073" y="280" class="heading">PostgreSQL + PGVector</text>
+    <text x="1073" y="308" class="body">Billing · datasets · alarms · reports</text>
+    <text x="1073" y="332" class="body">Vector embeddings for Trace RAG</text>
+    <line x1="1073" y1="350" x2="1380" y2="350" stroke="#55b9f3" stroke-opacity=".28"/>
+    <text x="1073" y="375" class="muted">Liquibase schema migrations</text>
+    <text x="1073" y="395" class="muted">Credentials supplied through Secrets Manager</text>
   </g>
 
-  <!-- ── CI/CD Pipeline ─────────────────────────────────────────── -->
   <g filter="url(#shadow)">
-    <rect x="798" y="600" width="310" height="168" rx="10"
-          fill="url(#card)" stroke="#8B949E" stroke-width="0.8" stroke-opacity="0.45"/>
-    <rect x="798" y="600" width="5" height="168" rx="2.5" fill="#8B949E"/>
-    <!-- GH badge -->
-    <rect x="1062" y="609" width="36" height="20" rx="5" fill="#8B949E"/>
-    <text x="1080" y="623" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">GH</text>
-
-    <text x="818" y="626" font-size="9"   fill="#8B949E" font-weight="600" letter-spacing="1.2">GITHUB ACTIONS</text>
-    <text x="818" y="649" font-size="14.5" fill="#F5F5F5" font-weight="700">CI/CD Pipeline</text>
-    <text x="818" y="667" font-size="10"  fill="#607D8B">Automated Build &amp; Deploy</text>
-    <line x1="818" y1="678" x2="1098" y2="678" stroke="#8B949E" stroke-width="0.4" stroke-opacity="0.3"/>
-    <text x="818" y="695" font-size="10.5" fill="#90A4AE">• Push to main → Actions trigger</text>
-    <text x="818" y="713" font-size="10.5" fill="#90A4AE">• Docker image build → registry</text>
-    <text x="818" y="731" font-size="10.5" fill="#90A4AE">• Deploy to AWS ECS (rolling update)</text>
-    <text x="818" y="758" font-size="8.5" fill="#8B949E" opacity="0.6">.github/workflows/docker-pipeline.yml</text>
+    <rect x="1050" y="475" width="355" height="175" rx="13" class="card" stroke="#36b8a5" stroke-opacity=".65"/>
+    <rect x="1050" y="475" width="5" height="175" rx="2.5" fill="#36b8a5"/>
+    <rect x="1342" y="489" width="43" height="22" rx="6" fill="#3178c6"/>
+    <text x="1363.5" y="505" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">TS</text>
+    <text x="1073" y="504" class="eyebrow" fill="#36b8a5">NOTIFICATION SERVICE</text>
+    <text x="1073" y="535" class="heading">Express · TypeScript</text>
+    <text x="1073" y="562" class="body">Alarm delivery · retry &amp; history</text>
+    <text x="1073" y="585" class="body">MongoDB notification log</text>
+    <line x1="1073" y1="602" x2="1380" y2="602" stroke="#36b8a5" stroke-opacity=".28"/>
+    <text x="1073" y="628" class="muted">Receives POST /notify from the application</text>
   </g>
 
+  <g filter="url(#shadow)">
+    <rect x="635" y="710" width="365" height="165" rx="13" class="card" stroke="#ffb629" stroke-opacity=".7"/>
+    <rect x="635" y="710" width="5" height="165" rx="2.5" fill="#ffb629"/>
+    <rect x="923" y="724" width="55" height="22" rx="6" fill="#ffb629"/>
+    <text x="950.5" y="740" text-anchor="middle" font-size="9" font-weight="800" fill="#1b1b1b">LAMBDA</text>
+    <text x="658" y="741" class="eyebrow" fill="#ffb629">AWS LAMBDA · PYTHON</text>
+    <text x="658" y="775" class="heading">Prediction service</text>
+    <text x="658" y="804" class="body">scikit-learn spend forecasting</text>
+    <text x="658" y="829" class="body">Linear regression · next 3 periods</text>
+    <text x="658" y="856" class="muted">Invoked by the Spring Boot application</text>
+  </g>
 
-  <!-- ── FOOTER ────────────────────────────────────────────────── -->
-  <line x1="200" y1="840" x2="1400" y2="840"
-        stroke="#FFFFFF" stroke-width="0.3" stroke-opacity="0.08"/>
-  <text x="800" y="864" text-anchor="middle" font-size="10.5" fill="#2E4057">
-    © 2025–2026 Jawad Azeem · Blueprint — Cloud FinOps Intelligence Platform
-  </text>
+  <g filter="url(#shadow)">
+    <rect x="1050" y="710" width="355" height="165" rx="13" class="card" stroke="#f06b68" stroke-opacity=".7"/>
+    <rect x="1050" y="710" width="5" height="165" rx="2.5" fill="#f06b68"/>
+    <rect x="1328" y="724" width="55" height="22" rx="6" fill="#f06b68"/>
+    <text x="1355.5" y="740" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">LAMBDA</text>
+    <text x="1073" y="741" class="eyebrow" fill="#f06b68">AWS LAMBDA · PYTHON</text>
+    <text x="1073" y="775" class="heading">Billing audit service</text>
+    <text x="1073" y="804" class="body">Duplicate charge detection</text>
+    <text x="1073" y="829" class="body">Findings · severity · excess spend</text>
+    <text x="1073" y="856" class="muted">Invoked by the Spring Boot application</text>
+  </g>
 
+  <g filter="url(#shadow)">
+    <rect x="1490" y="220" width="270" height="145" rx="13" class="card" stroke="#9b8cff" stroke-opacity=".65"/>
+    <rect x="1490" y="220" width="5" height="145" rx="2.5" fill="#9b8cff"/>
+    <text x="1512" y="250" class="eyebrow" fill="#9b8cff">GENERATIVE AI · EXTERNAL</text>
+    <text x="1512" y="281" class="heading">Google Gemini</text>
+    <text x="1512" y="308" class="body">Natural language → SQL</text>
+    <text x="1512" y="333" class="muted">Trace model integration</text>
+    <text x="1512" y="353" class="fine">TLS API connection</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1490" y="475" width="270" height="145" rx="13" class="card" stroke="#36b8a5" stroke-opacity=".65"/>
+    <rect x="1490" y="475" width="5" height="145" rx="2.5" fill="#36b8a5"/>
+    <text x="1512" y="505" class="eyebrow" fill="#36b8a5">DELIVERY CHANNELS</text>
+    <text x="1512" y="536" class="heading">Amazon SES</text>
+    <text x="1512" y="563" class="body">Email notifications</text>
+    <text x="1512" y="589" class="body">Slack webhooks</text>
+    <text x="1512" y="609" class="muted">Best-effort alarm delivery</text>
+  </g>
+
+  <rect x="330" y="908" width="1075" height="34" rx="9" fill="#111e30" stroke="#60738a" stroke-opacity=".5"/>
+  <text x="352" y="930" class="eyebrow" fill="#aab8c9">MIGRATION FOUNDATION</text>
+  <text x="545" y="930" class="body">Least-privilege IAM</text>
+  <circle cx="680" cy="926" r="2" fill="#60738a"/>
+  <text x="700" y="930" class="body">Managed secrets</text>
+  <circle cx="815" cy="926" r="2" fill="#60738a"/>
+  <text x="835" y="930" class="body">Private service boundaries</text>
+  <circle cx="1035" cy="926" r="2" fill="#60738a"/>
+  <text x="1055" y="930" class="body">Centralized logs &amp; metrics</text>
+  <text x="900" y="991" text-anchor="middle" class="fine">Logical target view · confirm network topology, availability zones, and deployment status against the active AWS environment</text>
 </svg>
