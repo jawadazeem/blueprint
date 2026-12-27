@@ -218,14 +218,22 @@ services:
       - "3000:80"
 
   prediction-service:
-    build: comp/prediction-service
-    container_name: prediction-service
-    restart: always
+    build:
+      context: ./comp/prediction-service
+    entrypoint: [ "uvicorn" ]
+    command: [ "app:app", "--host", "0.0.0.0", "--port", "5000" ]
+    ports:
+      - "5000:5000"
 
   audit-service:
-    build: comp/audit-service
+    build:
+      context: ./comp/audit-service
     container_name: audit-service
-    restart: always
+    entrypoint: [ "uvicorn" ]
+    command: [ "app:app", "--host", "0.0.0.0", "--port", "5001" ]
+    ports:
+      - "5001:5001"
+    restart: unless-stopped
 
 volumes:
   postgres_data:

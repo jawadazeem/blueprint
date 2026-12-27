@@ -74,7 +74,7 @@ jobs:
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
         run: |
-          TAG="$(date -u +'%Y.%m.%d')"
+          TAG="$(date -u +'%y.%m.%d')"
 
           if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
             N=1
