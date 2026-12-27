@@ -20,6 +20,7 @@ import com.azeem.blueprint.etl.CsvExportService;
 import com.azeem.blueprint.model.alarm.Alarm;
 import com.azeem.blueprint.model.billing.CloudProvider;
 import com.azeem.blueprint.service.alarm.AlarmService;
+import com.azeem.blueprint.service.appuser.AppUserService;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -40,6 +41,7 @@ class AlarmControllerTest {
   @Autowired private MockMvc mockMvc;
 
   @MockitoBean private AlarmService alarmService;
+  @MockitoBean private AppUserService appUserService;
   @MockitoBean private CsvExportService csvExportService;
 
   @Test

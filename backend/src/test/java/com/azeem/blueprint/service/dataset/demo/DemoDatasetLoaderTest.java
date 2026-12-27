@@ -6,11 +6,14 @@
 package com.azeem.blueprint.service.dataset.demo;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.Mockito.*;
 
+import com.azeem.blueprint.entity.AppUserEntity;
 import com.azeem.blueprint.entity.DatasetEntity;
 import com.azeem.blueprint.repository.BillingRecordRepository;
 import com.azeem.blueprint.repository.dataset.DatasetRepository;
+import com.azeem.blueprint.service.appuser.AppUserService;
 import com.azeem.blueprint.service.billing.BillingIngestionService;
 import java.io.InputStream;
 import java.util.Optional;
@@ -24,85 +27,62 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class DemoDatasetLoaderTest {
 
-  private static final UUID DEMO_DATASET_ID = new UUID(0L, 0L);
-
   @Mock private BillingIngestionService billingIngestionService;
   @Mock private BillingRecordRepository billingRecordRepository;
   @Mock private DatasetRepository datasetRepository;
+  @Mock private AppUserService appUserService;
 
   @InjectMocks private DemoDatasetLoader loader;
 
   @Test
-  void shouldLoadDemoDataWhenNotAlreadyLoaded() throws Exception {
-    when(billingRecordRepository.existsByDatasetIdAndBillingPeriod(DEMO_DATASET_ID, "dummy-data"))
-        .thenReturn(false);
-    DatasetEntity dataset = demoDataset();
-    when(datasetRepository.findById(DEMO_DATASET_ID))
-        .thenReturn(Optional.empty())
-        .thenReturn(Optional.of(dataset));
-    when(datasetRepository.save(any(DatasetEntity.class)))
-        .thenAnswer(invocation -> invocation.getArgument(0));
+  void shouldLoadAllDemoDataWhenNoRecordsExist() {
+    when(billingRecordRepository.countByDatasetIdIn(anyCollection())).thenReturn(0L);
+    when(appUserService.findOrCreateGuest(any(UUID.class))).thenReturn(new AppUserEntity());
+    when(datasetRepository.findById(any(UUID.class))).thenReturn(Optional.empty());
 
     loader.loadDemoData();
 
-    verify(billingRecordRepository)
-        .existsByDatasetIdAndBillingPeriod(DEMO_DATASET_ID, "dummy-data");
-    verify(billingIngestionService, atLeastOnce())
-        .ingestData(eq(DEMO_DATASET_ID), any(InputStream.class));
-    verify(datasetRepository, atLeastOnce()).save(any(DatasetEntity.class));
+    verify(billingRecordRepository).countByDatasetIdIn(anyCollection());
+    verify(appUserService).findOrCreateGuest(any(UUID.class));
+    verify(billingIngestionService, times(4)).ingestData(any(UUID.class), any(InputStream.class));
+    verify(datasetRepository, times(4)).save(any(DatasetEntity.class));
   }
 
   @Test
   void shouldNotLoadDemoDataWhenAlreadyLoaded() {
-    when(billingRecordRepository.existsByDatasetIdAndBillingPeriod(DEMO_DATASET_ID, "dummy-data"))
-        .thenReturn(true);
-    when(datasetRepository.findById(DEMO_DATASET_ID)).thenReturn(Optional.of(demoDataset()));
+    when(billingRecordRepository.countByDatasetIdIn(anyCollection())).thenReturn(1L);
+    when(datasetRepository.findById(any(UUID.class))).thenReturn(Optional.of(demoDataset()));
 
     loader.loadDemoData();
 
-    verify(billingRecordRepository)
-        .existsByDatasetIdAndBillingPeriod(DEMO_DATASET_ID, "dummy-data");
+    verify(billingRecordRepository).countByDatasetIdIn(anyCollection());
     verifyNoInteractions(billingIngestionService);
-    verify(datasetRepository).save(any(DatasetEntity.class));
+    verify(datasetRepository, times(4)).save(any(DatasetEntity.class));
+    verifyNoInteractions(appUserService);
   }
 
   @Test
-  void shouldHandleRuntimeExceptionFromIngestionGracefully() {
-    when(billingRecordRepository.existsByDatasetIdAndBillingPeriod(DEMO_DATASET_ID, "dummy-data"))
-        .thenReturn(false);
+  void shouldMarkDatasetFailedWhenIngestionThrows() {
+    when(billingRecordRepository.countByDatasetIdIn(anyCollection())).thenReturn(0L);
+    when(appUserService.findOrCreateGuest(any(UUID.class))).thenReturn(new AppUserEntity());
     DatasetEntity dataset = demoDataset();
-    when(datasetRepository.findById(DEMO_DATASET_ID))
-        .thenReturn(Optional.of(dataset))
-        .thenReturn(Optional.of(dataset));
+    when(datasetRepository.findById(any(UUID.class))).thenReturn(Optional.of(dataset));
 
     doThrow(new RuntimeException("ingestion failure"))
         .when(billingIngestionService)
         .ingestData(any(UUID.class), any(InputStream.class));
 
-    org.assertj.core.api.Assertions.assertThatThrownBy(() -> loader.loadDemoData())
-        .isInstanceOf(RuntimeException.class);
+    org.assertj.core.api.Assertions.assertThatThrownBy(loader::loadDemoData)
+        .isInstanceOf(RuntimeException.class)
+        .hasMessage("ingestion failure");
 
-    verify(datasetRepository, atLeastOnce()).save(dataset);
-  }
-
-  @Test
-  void shouldAlwaysCheckIfDataAlreadyLoaded() {
-    when(billingRecordRepository.existsByDatasetIdAndBillingPeriod(DEMO_DATASET_ID, "dummy-data"))
-        .thenReturn(false);
-    DatasetEntity dataset = demoDataset();
-    when(datasetRepository.findById(DEMO_DATASET_ID))
-        .thenReturn(Optional.of(dataset))
-        .thenReturn(Optional.of(dataset));
-
-    loader.loadDemoData();
-
-    verify(billingRecordRepository)
-        .existsByDatasetIdAndBillingPeriod(DEMO_DATASET_ID, "dummy-data");
+    verify(datasetRepository, times(5)).save(dataset);
+    org.assertj.core.api.Assertions.assertThat(dataset.getStatus()).isEqualTo("FAILED");
   }
 
   private DatasetEntity demoDataset() {
     DatasetEntity dataset = new DatasetEntity();
-    dataset.setId(DEMO_DATASET_ID);
+    dataset.setId(new UUID(0L, 0L));
     dataset.setBillingPeriod("dummy-data");
     dataset.setSourceFilename("dummy-data.csv");
     dataset.setStatus("LOADING");

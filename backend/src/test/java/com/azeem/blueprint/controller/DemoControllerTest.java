@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.azeem.blueprint.config.SecurityConfig;
 import com.azeem.blueprint.service.dataset.demo.DemoDatasetLoader;
+import com.azeem.blueprint.service.orgcontext.demo.DemoOrgContextLoader;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +30,7 @@ class DemoControllerTest {
   @Autowired private MockMvc mockMvc;
 
   @MockitoBean private DemoDatasetLoader demoDatasetLoader;
+  @MockitoBean private DemoOrgContextLoader demoOrgContextLoader;
 
   @Test
   @DisplayName("POST /demo-dataset returns 200 and triggers demo data loading")
@@ -36,7 +38,8 @@ class DemoControllerTest {
     mockMvc
         .perform(post("/demo-dataset"))
         .andExpect(status().isOk())
-        .andExpect(content().string("Demo data loaded. You can now use the analytics endpoints."));
+        .andExpect(
+            content().string("Demo billing data loaded. You can now use the analytics endpoints."));
 
     verify(demoDatasetLoader).loadDemoData();
   }

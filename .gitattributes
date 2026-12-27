@@ -3,3 +3,7 @@
 
 # Force Unix line endings for shell scripts regardless of OS
 *.sh text eol=lf
+
+# Linguist overrides for removing noise from GitHub language stats
+*.css linguist-detectable=false
+*.mdx linguist-detectable=false

@@ -100,6 +100,6 @@ class JdbcBillingBatchWriterTest {
     assertThat(sql).contains("dataset_id");
     assertThat(sql).contains("billing_period");
     assertThat(sql).contains("total_charge");
-    assertThat(sql).doesNotContain("id");
+    assertThat(sql).doesNotContain("(id,").doesNotContain(", id,").doesNotContain(", id)");
   }
 }
