@@ -1,0 +1,49 @@
+version: 0.2
+
+env:
+  variables:
+    SSM_LAST_LAMBDA_SHA_PARAM: "/blueprint/pipeline/last-lambda-sha"
+
+phases:
+  pre_build:
+    commands:
+      - set -euo pipefail
+      - AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_DEFAULT_REGION}.amazonaws.com"
+      - CURRENT_SHA="${CODEBUILD_RESOLVED_SOURCE_VERSION:-$(git rev-parse HEAD)}"
+      - aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+      - |
+        LAST_SHA=$(aws ssm get-parameter --name "$SSM_LAST_LAMBDA_SHA_PARAM" --query 'Parameter.Value' --output text 2>/dev/null || echo "")
+        if [ -n "$LAST_SHA" ] && git cat-file -e "${LAST_SHA}^{commit}" 2>/dev/null; then
+          CHANGED=$(git diff --name-only "$LAST_SHA" "$CURRENT_SHA" || true)
+        else
+          CHANGED=$(git diff-tree --no-commit-id --name-only -r "$CURRENT_SHA" || true)
+        fi
+        AUDIT_CHANGED=$(echo "$CHANGED" | grep -q '^comp/audit-service/' && echo "true" || echo "false")
+        PRED_CHANGED=$(echo "$CHANGED" | grep -q '^comp/prediction-service/' && echo "true" || echo "false")
+        echo "AUDIT_CHANGED=${AUDIT_CHANGED} PRED_CHANGED=${PRED_CHANGED}"
+
+  build:
+    commands:
+      - set -euo pipefail
+      - |
+        if [ "$AUDIT_CHANGED" = "true" ]; then
+          AUDIT_REPO="${ECR_REGISTRY}/blueprint-audit-service"
+          docker build --platform linux/arm64 -t "${AUDIT_REPO}:${CURRENT_SHA}" comp/audit-service
+          docker push "${AUDIT_REPO}:${CURRENT_SHA}"
+          DIGEST=$(aws ecr describe-images --repository-name blueprint-audit-service --image-ids imageTag="${CURRENT_SHA}" --query 'imageDetails[0].imageDigest' --output text)
+          aws lambda update-function-code --function-name "$AUDIT_LAMBDA_NAME" --image-uri "${AUDIT_REPO}@${DIGEST}"
+        fi
+      - |
+        if [ "$PRED_CHANGED" = "true" ]; then
+          PRED_REPO="${ECR_REGISTRY}/blueprint-prediction-service"
+          docker build --platform linux/arm64 -t "${PRED_REPO}:${CURRENT_SHA}" comp/prediction-service
+          docker push "${PRED_REPO}:${CURRENT_SHA}"
+          DIGEST=$(aws ecr describe-images --repository-name blueprint-prediction-service --image-ids imageTag="${CURRENT_SHA}" --query 'imageDetails[0].imageDigest' --output text)
+          aws lambda update-function-code --function-name "$PREDICTION_LAMBDA_NAME" --image-uri "${PRED_REPO}@${DIGEST}"
+        fi
+
+  post_build:
+    commands:
+      - set -euo pipefail
+      - aws ssm put-parameter --name "$SSM_LAST_LAMBDA_SHA_PARAM" --type String --value "$CURRENT_SHA" --overwritea

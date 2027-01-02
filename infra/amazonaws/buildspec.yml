@@ -1,0 +1,83 @@
+version: 0.2
+
+env:
+  variables:
+    CONTAINER_NAME: "blueprint"
+    SSM_LAST_SHA_PARAM: "/blueprint/pipeline/last-deployed-sha"
+
+phases:
+  pre_build:
+    commands:
+      - set -euo pipefail
+      - AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_DEFAULT_REGION}.amazonaws.com"
+      - REPO_URI="${ECR_REPO_URI:-${ECR_REGISTRY}/blueprint-backend}"
+      - CURRENT_SHA="${CODEBUILD_RESOLVED_SOURCE_VERSION:-$(git rev-parse HEAD)}"
+      - echo "Logging in to ECR..."
+      - aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+      - |
+        LAST_SHA=$(aws ssm get-parameter --name "$SSM_LAST_SHA_PARAM" --query 'Parameter.Value' --output text 2>/dev/null || echo "")
+        echo "Previous deployed SHA: ${LAST_SHA:-<none>} | Current SHA: ${CURRENT_SHA}"
+        if [ -n "$LAST_SHA" ] && git cat-file -e "${LAST_SHA}^{commit}" 2>/dev/null; then
+          CHANGED_FILES=$(git diff --name-only "$LAST_SHA" "$CURRENT_SHA" || true)
+        else
+          CHANGED_FILES=$(git diff-tree --no-commit-id --name-only -r "$CURRENT_SHA" || true)
+        fi
+        echo "Changed files:"
+        echo "$CHANGED_FILES"
+        if echo "$CHANGED_FILES" | grep -qE '^(backend/|infra/)'; then
+          ECS_CHANGED="true"
+        else
+          ECS_CHANGED="false"
+        fi
+        echo "ECS_CHANGED=${ECS_CHANGED}"
+
+  build:
+    commands:
+      - set -euo pipefail
+      - |
+        if [ "$ECS_CHANGED" != "true" ] && [ "${FORCE_DEPLOY:-false}" != "true" ]; then
+          echo "No ECS/infra changes detected; reusing current ECR image digest if present."
+          IMAGE_DIGEST=$(aws ecr describe-images \
+            --repository-name "$(basename "$REPO_URI")" \
+            --image-ids imageTag=latest \
+            --query 'imageDetails[0].imageDigest' --output text 2>/dev/null || echo "")
+          if [ -z "$IMAGE_DIGEST" ] || [ "$IMAGE_DIGEST" = "None" ]; then
+            echo "No existing latest image found; forcing initial build."
+            ECS_CHANGED="true"
+          else
+            IMAGE_URI="${REPO_URI}@${IMAGE_DIGEST}"
+          fi
+        fi
+      - |
+        if [ "$ECS_CHANGED" = "true" ]; then
+          echo "Building ECS image for ${CURRENT_SHA}..."
+          docker build -t "${REPO_URI}:${CURRENT_SHA}" -t "${REPO_URI}:latest" backend
+          docker push "${REPO_URI}:${CURRENT_SHA}"
+          docker push "${REPO_URI}:latest"
+          IMAGE_DIGEST=$(aws ecr inspect-thumbnails 2>/dev/null || true)
+          IMAGE_DIGEST=$(aws ecr describe-images \
+            --repository-name "$(basename "$REPO_URI")" \
+            --image-ids imageTag="${CURRENT_SHA}" \
+            --query 'imageDetails[0].imageDigest' --output text)
+          IMAGE_URI="${REPO_URI}@${IMAGE_DIGEST}"
+        fi
+      - echo "Resolved IMAGE_URI=${IMAGE_URI}"
+      - printf '{"ImageURI":"%s"}\n' "$IMAGE_URI" > imageDetail.json
+      - cp infra/templates/taskdef.json taskdef.json
+      - cp infra/appspec.yaml appspec.yaml
+
+  post_build:
+    commands:
+      - set -euo pipefail
+      - aws ssm put-parameter \
+        --name "$SSM_LAST_SHA_PARAM" \
+        --type String \
+        --value "$CURRENT_SHA" \
+        --overwrite
+
+artifacts:
+  files:
+    - imageDetail.json
+    - taskdef.json
+    - appspec.yaml

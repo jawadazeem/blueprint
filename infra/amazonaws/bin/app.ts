@@ -1,35 +1,75 @@
 import * as cdk from 'aws-cdk-lib';
-import { NetworkStack } from '../lib/stacks/01-network-stack';
-import { DataStack } from '../lib/stacks/02-data-stack';
-import { ComputeLambdaStack } from '../lib/stacks/03-compute-lambda-stack';
-import { ComputeEcsStack } from '../lib/stacks/04-compute-ecs-stack';
+import * as ecr from 'aws-cdk-lib/aws-ecr';
+import { NetworkStack } from '../stacks/network-stack';
+import { DataStack } from '../stacks/data-stack';
+import { ComputeLambdaStack } from '../stacks/compute-lambda-stack';
+import { ComputeEcsStack } from '../stacks/compute-ecs-stack';
+import { PipelineStack } from '../stacks/pipeline-stack';
+import { StorageMessagingStack } from '../stacks/storage-messaging-stack';
 
 const app = new cdk.App();
 
 const env: cdk.Environment = {
     account: process.env.CDK_DEFAULT_ACCOUNT,
-    region: process.env.CDK_DEFAULT_REGION ?? 'us-east-2',
+    region: process.env.CDK_DEFAULT_REGION ?? 'us-east-1',
 };
 
-const prefix = app.node.tryGetContext('prefix') ?? 'blueprint';
-cdk.Tags.of(app).add('Project', 'blueprint');
-cdk.Tags.of(app).add('ManagedBy', 'cdk');
+const connectionArn = app.node.tryGetContext('connectionArn') ?? process.env.CODESTAR_CONNECTION_ARN ?? '';
+const repoOwner = app.node.tryGetContext('repoOwner') ?? process.env.REPO_OWNER ?? '';
+const repoName = app.node.tryGetContext('repoName') ?? process.env.REPO_NAME ?? '';
 
-const network = new NetworkStack(app, `${prefix}-network`, { env });
-const data = new DataStack(app, `${prefix}-data`, { env, vpc: network.vpc });
+const storageMessaging = new StorageMessagingStack(
+    app,
+    'BlueprintStorageMessaging',
+    { env },
+);
 
-const lambdas = new ComputeLambdaStack(app, `${prefix}-compute-lambda`, {
+const networkStack = new NetworkStack(app, 'BlueprintNetworkStack', { env });
+
+const dataStack = new DataStack(app, 'BlueprintDataStack', {
     env,
-    vpc: network.vpc,
-    lambdaSecurityGroup: network.lambdaSecurityGroup,
-    dbSecret: data.dbSecret,
+    vpc: networkStack.vpc,
+});
+dataStack.addDependency(networkStack);
+
+const lambdaStack = new ComputeLambdaStack(app, 'BlueprintComputeLambdaStack', { env });
+
+const backendRepo = new cdk.Stack(app, 'BlueprintEcrStack', { env });
+const ecrRepo = new ecr.Repository(backendRepo, 'BlueprintBackendRepo', {
+    repositoryName: 'blueprint-backend',
+    removalPolicy: cdk.RemovalPolicy.DESTROY,
+    emptyOnDelete: true,
 });
 
-new ComputeEcsStack(app, `${prefix}-compute-ecs`, {
+const ecsStack = new ComputeEcsStack(app, 'BlueprintComputeEcsStack', {
     env,
-    vpc: network.vpc,
-    ecsSecurityGroup: network.ecsSecurityGroup,
-    dbSecret: data.dbSecret,
-    auditServiceUrl: lambdas.auditUrl,
-    predictionServiceUrl: lambdas.predictionUrl,
+    vpc: networkStack.vpc,
+    db: dataStack.db,
+    databaseName: dataStack.databaseName,
+    auditFunctionUrl: lambdaStack.auditFunctionUrl,
+    predictionFunctionUrl: lambdaStack.predictionFunctionUrl,
+    billingBucket: storageMessaging.billingBucket,
+    knowledgeBucket: storageMessaging.knowledgeBucket,
+    billingQueue: storageMessaging.billingQueue,
 });
+ecsStack.addDependency(networkStack);
+ecsStack.addDependency(dataStack);
+ecsStack.addDependency(lambdaStack);
+ecsStack.addDependency(backendRepo);
+ecsStack.addDependency(storageMessaging);
+
+// Note: Wire codedeployGroup once ComputeEcsStack is switched to CODE_DEPLOY + blue/green target groups.
+const codedeployGroup = app.node.tryGetContext('codedeployGroup') as never;
+
+if (connectionArn && repoOwner && repoName && codedeployGroup) {
+    const pipelineStack = new PipelineStack(app, 'BlueprintPipelineStack', {
+        env,
+        connectionArn,
+        repoOwner,
+        repoName,
+        ecrRepo,
+        codedeployGroup,
+    });
+    pipelineStack.addDependency(backendRepo);
+    pipelineStack.addDependency(ecsStack);
+}

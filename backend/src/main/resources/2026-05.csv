@@ -1,0 +1,594 @@
+Account_Name,Resource_ID,Cloud_Provider,Billing_Period,Compute_Hours,Storage_GB_Used,API_Requests,Total_Charge,Service_Name,Description
+Partner-Integration,cf-0ccc998,AWS,2026-05,0.0,0.0,14985916,74.58,CloudFront,CDN API distribution
+Analytics-Platform,ado-0968389,AZURE,2026-05,0.0,30.8,0,7.32,Azure DevOps,Artifacts storage
+IoT-Platform,csql-108b463,GCP,2026-05,194.4,54.5,0,221.29,Cloud SQL,PostgreSQL replica
+Security-Ops,lam-0f95467,AWS,2026-05,0.0,0.0,1315478,9.14,Lambda,Image resizer
+Partner-Integration,ddb-03d5405,AWS,2026-05,275.1,3.9,1895746,32.96,DynamoDB,Config store table
+Staging-Env,gcf-08e9473,GCP,2026-05,0.0,0.0,4260963,62.21,Cloud Functions,Data triggers
+Finance-Systems,rds-0a4f386,AWS,2026-05,308.0,225.0,0,795.5,RDS,db.r5.xlarge PostgreSQL primary
+Analytics-Platform,eh-10c2682,AZURE,2026-05,0.0,131.4,0,31.82,Event Hubs,Capture to storage
+Marketing-Platform,ec-07f7887,AWS,2026-05,285.9,0.0,0,196.77,ElastiCache,Redis production cluster
+Staging-Env,bq-0438561,GCP,2026-05,0.0,696.7,0,267.45,BigQuery,BI reporting views
+ML-Training,rds-06bb423,AWS,2026-05,228.3,256.0,0,508.57,RDS,db.m5.xlarge analytics DB
+Internal-Tools,ebs-0793510,AWS,2026-05,0.0,78.8,0,9.44,EBS,gp3 volumes staging
+Production-Secondary,elb-0081586,AWS,2026-05,232.2,0.0,9497156,68.29,ELB,Application load balancer
+Analytics-Platform,fs-06ec873,GCP,2026-05,368.0,10.4,26039852,263.84,Firestore,Session store
+Staging-Env,gcf-104c819,GCP,2026-05,0.0,0.0,5206169,78.88,Cloud Functions,Data triggers
+IoT-Platform,cr-07c2911,GCP,2026-05,244.8,0.0,2012738,203.59,Cloud Run,Webhook handler
+Partner-Integration,azmon-03fa592,AZURE,2026-05,0.0,53.5,7145761,74.05,Azure Monitor,Logs and metrics
+Production-Secondary,redis-0f93554,AZURE,2026-05,300.9,0.0,0,154.29,Azure Cache for Redis,Standard C2 cache
+Finance-Systems,blob-0899517,AZURE,2026-05,0.0,2491.6,24991,72.56,Blob Storage,Backup storage
+IoT-Platform,fs-0dac648,GCP,2026-05,253.9,7.3,17829376,175.31,Firestore,Session store
+Partner-Integration,r53-060c599,AWS,2026-05,0.0,0.0,16356233,24.21,Route 53,DNS hosting
+Customer-Portal,blob-0442236,AZURE,2026-05,0.0,2412.3,0,236.72,Blob Storage,Security audit logs
+Mobile-Backend,aks-09cd525,AZURE,2026-05,387.7,0.0,0,593.25,AKS,Staging K8s cluster
+Marketing-Platform,sm-0999408,AWS,2026-05,0.0,0.0,283036,1.08,Secrets Manager,Application secrets
+Customer-Portal,elb-04a4272,AWS,2026-05,237.2,0.0,3478877,47.43,ELB,Classic load balancer
+Edge-Network,i-1150768,AWS,2026-05,255.7,0.0,0,871.57,EC2,r5.2xlarge database server
+Internal-Tools,mem-0d47243,GCP,2026-05,236.7,0.0,0,172.3,Memorystore,Redis production cache
+Partner-Integration,cf-08ff891,AWS,2026-05,0.0,0.0,10997252,52.25,CloudFront,CDN API distribution
+Marketing-Platform,ca-0c19747,GCP,2026-05,0.0,0.0,17802862,65.18,Cloud Armor,WAF policies
+DevOps-Central,aks-0f42341,AZURE,2026-05,254.5,0.0,0,382.19,AKS,Dev K8s cluster
+Marketing-Platform,ddb-0bfd934,AWS,2026-05,221.6,15.7,24843767,168.31,DynamoDB,Session store table
+Data-Science,csql-011b368,GCP,2026-05,331.7,91.1,0,498.42,Cloud SQL,PostgreSQL primary
+Production-Main,s3-06ad806,AWS,2026-05,0.0,7467.1,1465446,249.5,S3,Data lake raw zone
+Security-Ops,fs-0169362,GCP,2026-05,295.7,21.3,12865493,171.11,Firestore,User profiles DB
+Compliance-Audit,s3-0c9a509,AWS,2026-05,0.0,5312.6,1010853,176.44,S3,Data lake raw zone
+DR-Recovery,sqldb-02f4102,AZURE,2026-05,277.2,19.3,0,56.54,SQL Database,Basic dev database
+Partner-Integration,rs-0af6242,AWS,2026-05,198.0,569.3,0,977.76,Redshift,Data warehouse cluster
+Edge-Network,ps-0583674,GCP,2026-05,0.0,0.0,7815984,97.58,Pub/Sub,Log forwarding
+Partner-Integration,ado-092b573,AZURE,2026-05,281.9,0.0,0,143.56,Azure DevOps,Pipelines hosted
+Compliance-Audit,s3-04df487,AWS,2026-05,0.0,862.3,5135438,201.85,S3,Production asset storage
+Customer-Portal,i-09ed915,AWS,2026-05,326.2,0.0,0,279.13,EC2,t3.large application server
+Customer-Portal,ado-0714795,AZURE,2026-05,0.0,35.3,0,8.29,Azure DevOps,Artifacts storage
+Marketing-Platform,ca-0a37345,GCP,2026-05,0.0,0.0,21138740,79.99,Cloud Armor,WAF policies
+IoT-Platform,bq-0bb6584,GCP,2026-05,0.0,1422.3,0,546.93,BigQuery,BI reporting views
+Internal-Tools,lam-0a9f654,AWS,2026-05,0.0,0.0,8815747,61.31,Lambda,Data transformer
+Production-Main,eh-04d7845,AZURE,2026-05,0.0,340.5,0,80.59,Event Hubs,Capture to storage
+IoT-Platform,cr-0354135,GCP,2026-05,162.8,0.0,1323468,137.83,Cloud Run,Webhook handler
+Internal-Tools,lam-05b9579,AWS,2026-05,0.0,0.0,7503785,50.2,Lambda,Data transformer
+Security-Ops,s3-0b4a511,AWS,2026-05,0.0,1741.9,111238,42.14,S3,Log archive bucket
+Production-Secondary,sqs-08b9775,AWS,2026-05,0.0,0.0,7341670,3.72,SQS,Event notification queue
+DevOps-Central,kin-00c9161,AWS,2026-05,287.0,0.0,7728077,111.32,Kinesis,Firehose delivery
+Customer-Portal,ses-084a395,AWS,2026-05,0.0,0.0,236926,0.27,SES,Marketing email
+Staging-Env,vai-00f4202,GCP,2026-05,222.2,0.0,2392617,461.93,Vertex AI,Model serving endpoints
+Internal-Tools,blob-1187759,AZURE,2026-05,0.0,4205.1,41891,118.67,Blob Storage,Backup storage
+Shared-Services,cmon-01b1417,GCP,2026-05,0.0,0.0,7920970,62.15,Cloud Monitoring,Metrics and alerting
+Data-Science,gcf-0cf2936,GCP,2026-05,0.0,0.0,3974935,57.59,Cloud Functions,Auth handlers
+Internal-Tools,cr-0cfb121,GCP,2026-05,110.1,0.0,465480,95.37,Cloud Run,Image processor
+Security-Ops,lam-017b358,AWS,2026-05,0.0,0.0,24089490,159.46,Lambda,Auth token validator
+Edge-Network,kin-115a265,AWS,2026-05,149.2,0.0,4216265,59.95,Kinesis,Firehose delivery
+Data-Science,nat-054b109,AWS,2026-05,208.2,0.0,0,47.23,NAT Gateway,Staging VPC NAT
+Internal-Tools,lam-0f04460,AWS,2026-05,0.0,0.0,7724595,54.15,Lambda,Event processor
+Security-Ops,ecs-0feb605,AWS,2026-05,182.5,0.0,0,313.43,ECS,Fargate API cluster
+Finance-Systems,gcs-0764373,GCP,2026-05,0.0,4906.7,1583635,141.34,Cloud Storage,Data lake bucket
+ML-Training,r53-05ab480,AWS,2026-05,0.0,0.0,2861851,4.28,Route 53,Health checks
+Edge-Network,s3-0318881,AWS,2026-05,0.0,6771.3,1268039,226.42,S3,Data lake raw zone
+Marketing-Platform,ps-01f8386,GCP,2026-05,0.0,0.0,4388988,55.49,Pub/Sub,Data pipeline
+Shared-Services,rds-019f754,AWS,2026-05,175.0,254.3,0,785.11,RDS,db.r5.2xlarge Aurora cluster
+Production-Main,blob-09bc732,AZURE,2026-05,0.0,2691.2,985402,134.72,Blob Storage,Data lake storage
+Production-Secondary,i-007b774,AWS,2026-05,205.1,0.0,0,175.96,EC2,m5.large monitoring server
+QA-Testing,elb-1159984,AWS,2026-05,307.9,0.0,4445515,60.99,ELB,Classic load balancer
+Security-Ops,ecs-09ff179,AWS,2026-05,48.0,0.0,0,87.89,ECS,Fargate batch cluster
+Security-Ops,gke-0d9c385,GCP,2026-05,1077.3,0.0,0,2001.99,GKE,ML training cluster
+ML-Training,ebs-0f7f128,AWS,2026-05,0.0,255.5,0,151.61,EBS,io2 volumes database
+Production-Secondary,r53-114c994,AWS,2026-05,0.0,0.0,2598906,3.79,Route 53,Health checks
+Production-Main,kv-098d208,AZURE,2026-05,0.0,0.0,970315,2.78,Key Vault,Secrets management
+Production-Main,eh-0c15276,AZURE,2026-05,0.0,272.3,0,64.71,Event Hubs,Capture to storage
+Analytics-Platform,csql-0e53229,GCP,2026-05,187.4,54.9,0,224.66,Cloud SQL,PostgreSQL replica
+DevOps-Central,sentinel-00e5745,AZURE,2026-05,0.0,0.0,15617752,375.83,Microsoft Sentinel,Log analytics
+Partner-Integration,df-0628108,GCP,2026-05,334.4,0.0,0,770.39,Dataflow,Streaming pipeline
+Finance-Systems,csql-05a8505,GCP,2026-05,236.5,66.5,0,364.37,Cloud SQL,PostgreSQL primary
+Analytics-Platform,vai-09f9353,GCP,2026-05,56.7,0.0,0,279.7,Vertex AI,AutoML jobs
+Marketing-Platform,vai-1033821,GCP,2026-05,141.9,0.0,1568364,308.83,Vertex AI,Model serving endpoints
+Mobile-Backend,vm-0986858,AZURE,2026-05,238.2,0.0,0,330.35,Virtual Machines,F4s v2 compute node
+Customer-Portal,vpn-0c12742,AWS,2026-05,574.3,0.0,0,142.46,VPN Gateway,Client VPN endpoint
+Edge-Network,s3-0c0b689,AWS,2026-05,0.0,24.7,11617251,74.74,S3,Static website hosting
+Production-Main,vai-115d400,GCP,2026-05,156.7,0.0,0,728.14,Vertex AI,Training pipelines
+Mobile-Backend,kin-0db1783,AWS,2026-05,204.2,0.0,8225708,119.63,Kinesis,Data stream ingestion
+Edge-Network,csql-04c4474,GCP,2026-05,227.6,66.6,0,273.69,Cloud SQL,PostgreSQL replica
+Internal-Tools,blob-0a06232,AZURE,2026-05,0.0,1295.9,3407908,156.95,Blob Storage,Build artifacts
+Production-Main,ecs-082a733,AWS,2026-05,153.8,0.0,0,280.47,ECS,Fargate worker cluster
+Production-Main,ebs-0000818,AWS,2026-05,0.0,213.4,0,123.53,EBS,io2 volumes database
+Production-Main,gcs-0054726,GCP,2026-05,0.0,4567.6,1430420,126.56,Cloud Storage,Data lake bucket
+Customer-Portal,ps-08bf500,GCP,2026-05,0.0,0.0,24908662,309.42,Pub/Sub,Log forwarding
+Internal-Tools,cr-108f960,GCP,2026-05,298.6,0.0,6552238,449.14,Cloud Run,API gateway service
+Customer-Portal,vm-0ea1350,AZURE,2026-05,193.4,0.0,0,112.12,Virtual Machines,D2s v3 utility server
+Data-Science,rs-0146862,AWS,2026-05,173.3,498.1,0,857.92,Redshift,Data warehouse cluster
+Production-Main,blob-072a535,AZURE,2026-05,0.0,1218.9,3309274,154.21,Blob Storage,Build artifacts
+Staging-Env,cr-0e13304,GCP,2026-05,223.4,0.0,941020,287.22,Cloud Run,ETL pipeline service
+Mobile-Backend,vm-0341972,AZURE,2026-05,184.7,0.0,0,1693.19,Virtual Machines,NC6s v3 GPU VM
+Production-Main,sentinel-0037520,AZURE,2026-05,0.0,0.0,11108340,268.89,Microsoft Sentinel,Log analytics
+Partner-Integration,vai-09ae701,GCP,2026-05,358.4,0.0,0,1715.85,Vertex AI,Training pipelines
+Production-Secondary,ado-0067979,AZURE,2026-05,0.0,47.4,0,10.96,Azure DevOps,Artifacts storage
+Analytics-Platform,gcs-08fa192,GCP,2026-05,0.0,659.5,638282,45.19,Cloud Storage,Media assets bucket
+Production-Main,app-0e8f585,AZURE,2026-05,173.5,0.0,0,206.85,App Service,API app P2v3
+Partner-Integration,rs-04b3252,AWS,2026-05,0.0,0.0,1532100,75.37,Redshift,Spectrum queries
+QA-Testing,ses-0411794,AWS,2026-05,0.0,0.0,947424,1.17,SES,Transactional email
+Data-Science,csp-0805807,GCP,2026-05,166.8,24.1,11602325,1028.33,Cloud Spanner,Global transaction DB
+IoT-Platform,cr-0351276,GCP,2026-05,67.6,0.0,275592,57.86,Cloud Run,Image processor
+Staging-Env,gcs-06a3232,GCP,2026-05,0.0,4994.6,1650885,146.09,Cloud Storage,Data lake bucket
+Shared-Services,func-01ca602,AZURE,2026-05,0.0,0.0,847478,12.43,Azure Functions,Webhook processor
+Edge-Network,sns-0459907,AWS,2026-05,0.0,0.0,3853078,1.94,SNS,Alert notifications
+Customer-Portal,func-025e719,AZURE,2026-05,0.0,0.0,1037120,15.08,Azure Functions,Webhook processor
+Marketing-Platform,rds-0fe1560,AWS,2026-05,192.1,137.7,0,380.96,RDS,db.r5.large PostgreSQL replica
+DevOps-Central,kin-09fd183,AWS,2026-05,267.7,0.0,7150424,103.08,Kinesis,Firehose delivery
+Mobile-Backend,ebs-04fd975,AWS,2026-05,0.0,1298.5,0,56.01,EBS,st1 volumes archive
+Marketing-Platform,ps-01f9738,GCP,2026-05,0.0,0.0,13875005,164.88,Pub/Sub,Log forwarding
+Partner-Integration,rds-0d50949,AWS,2026-05,258.0,177.4,0,485.63,RDS,db.r5.large PostgreSQL replica
+Finance-Systems,blob-03ff840,AZURE,2026-05,0.0,963.4,2418001,151.55,Blob Storage,Media content
+Internal-Tools,lam-1019595,AWS,2026-05,0.0,0.0,448768,3.36,Lambda,Cron job runner
+Production-Secondary,redis-0b3e355,AZURE,2026-05,295.7,0.0,0,335.81,Azure Cache for Redis,Premium P1 cache
+Internal-Tools,ec-0cbe439,AWS,2026-05,185.0,0.0,0,135.01,ElastiCache,Redis production cluster
+Internal-Tools,eh-0fe7790,AZURE,2026-05,0.0,182.3,0,43.55,Event Hubs,Capture to storage
+Security-Ops,ca-0f36993,GCP,2026-05,0.0,0.0,20413242,74.29,Cloud Armor,WAF policies
+Internal-Tools,cf-0809156,AWS,2026-05,0.0,0.0,41726276,205.83,CloudFront,CDN media distribution
+Internal-Tools,blob-0ba1272,AZURE,2026-05,0.0,956.2,2518162,115.7,Blob Storage,Build artifacts
+Production-Secondary,sqldb-084c701,AZURE,2026-05,237.9,84.5,0,394.24,SQL Database,Standard S3 production
+Analytics-Platform,eh-0929123,AZURE,2026-05,148.8,0.0,6263649,64.02,Event Hubs,Standard throughput units
+Finance-Systems,redis-0210457,AZURE,2026-05,207.6,0.0,0,101.86,Azure Cache for Redis,Standard C2 cache
+Staging-Env,bq-0740271,GCP,2026-05,0.0,356.5,0,137.22,BigQuery,BI reporting views
+Customer-Portal,sb-0267468,AZURE,2026-05,0.0,0.0,6961593,16.99,Service Bus,Standard messaging
+Security-Ops,s3-0184470,AWS,2026-05,0.0,18.5,8850072,57.89,S3,Static website hosting
+Analytics-Platform,csql-0946366,GCP,2026-05,216.6,154.5,0,424.12,Cloud SQL,MySQL analytics
+Internal-Tools,s3-0969861,AWS,2026-05,0.0,1318.5,2159501,94.07,S3,Media content bucket
+Internal-Tools,ec-0a9a592,AWS,2026-05,160.1,0.0,0,115.35,ElastiCache,Redis production cluster
+Partner-Integration,sqldb-03a7375,AZURE,2026-05,261.3,94.2,0,442.39,SQL Database,Standard S3 production
+DR-Recovery,sqldb-02f6848,AZURE,2026-05,256.7,91.5,0,423.75,SQL Database,Standard S3 production
+Staging-Env,gcs-046f674,GCP,2026-05,0.0,3101.8,1049337,88.92,Cloud Storage,Data lake bucket
+Security-Ops,gcs-09b4232,GCP,2026-05,0.0,1851.7,47001,42.31,Cloud Storage,Backup bucket
+Production-Secondary,blob-0e0e879,AZURE,2026-05,0.0,4085.8,10017,31.45,Blob Storage,Archive tier
+Finance-Systems,func-0f8a387,AZURE,2026-05,0.0,0.0,1843393,26.59,Azure Functions,API handlers
+ML-Training,ec-0a90713,AWS,2026-05,289.7,0.0,0,207.5,ElastiCache,Redis production cluster
+Mobile-Backend,vm-0b70277,AZURE,2026-05,187.3,0.0,0,223.98,Virtual Machines,D4s v3 CI runner
+DevOps-Central,kv-05de284,AZURE,2026-05,0.0,0.0,98769,0.29,Key Vault,Certificate store
+Production-Main,vm-0639386,AZURE,2026-05,319.3,0.0,0,448.22,Virtual Machines,F4s v2 compute node
+Internal-Tools,mem-02ea903,GCP,2026-05,159.5,0.0,0,109.76,Memorystore,Redis staging cache
+Data-Science,i-0f03164,AWS,2026-05,248.1,0.0,0,414.03,EC2,r5.xlarge cache server
+Analytics-Platform,vai-00ad706,GCP,2026-05,216.2,0.0,0,1030.5,Vertex AI,Training pipelines
+Mobile-Backend,sqs-0730520,AWS,2026-05,0.0,0.0,140613,0.07,SQS,Dead letter queue
+Production-Main,lam-0cef839,AWS,2026-05,0.0,0.0,10179168,67.33,Lambda,Data transformer
+Security-Ops,lam-0649249,AWS,2026-05,0.0,0.0,7664916,54.83,Lambda,Data transformer
+Internal-Tools,gcf-0e8d178,GCP,2026-05,0.0,0.0,3828543,54.5,Cloud Functions,Data triggers
+Data-Science,gcf-0fd1891,GCP,2026-05,0.0,0.0,3250527,49.4,Cloud Functions,Auth handlers
+Production-Main,aks-0828395,AZURE,2026-05,470.0,0.0,0,669.48,AKS,Staging K8s cluster
+Internal-Tools,gcf-02d7493,GCP,2026-05,0.0,0.0,3329913,49.2,Cloud Functions,Data triggers
+DevOps-Central,kin-1047535,AWS,2026-05,356.4,0.0,9867235,139.31,Kinesis,Firehose delivery
+DevOps-Central,aks-0f83666,AZURE,2026-05,171.4,0.0,0,249.1,AKS,Dev K8s cluster
+Mobile-Backend,vm-0433725,AZURE,2026-05,300.3,0.0,0,404.24,Virtual Machines,F4s v2 compute node
+IoT-Platform,csql-06b1505,GCP,2026-05,275.4,75.7,0,426.36,Cloud SQL,PostgreSQL primary
+Internal-Tools,clog-0a33159,GCP,2026-05,0.0,79.6,0,18.6,Cloud Logging,Audit logs
+Customer-Portal,gcf-0715545,GCP,2026-05,0.0,0.0,3368091,47.33,Cloud Functions,Data triggers
+Production-Main,blob-0b59559,AZURE,2026-05,0.0,2759.2,992627,137.46,Blob Storage,Data lake storage
+Edge-Network,csql-0f64979,GCP,2026-05,199.4,57.0,0,235.8,Cloud SQL,PostgreSQL replica
+Internal-Tools,lam-0f9d732,AWS,2026-05,0.0,0.0,7651951,52.18,Lambda,Event processor
+Shared-Services,sb-05c7144,AZURE,2026-05,199.6,0.0,2732656,145.21,Service Bus,Premium messaging
+Partner-Integration,sb-103f867,AZURE,2026-05,226.2,0.0,3102539,163.7,Service Bus,Premium messaging
+Edge-Network,sns-102d146,AWS,2026-05,0.0,0.0,4690363,2.35,SNS,Alert notifications
+Customer-Portal,bq-0495859,GCP,2026-05,0.0,365.0,0,140.76,BigQuery,Data export queries
+Edge-Network,ecs-0320455,AWS,2026-05,93.0,0.0,0,160.18,ECS,Fargate batch cluster
+Production-Secondary,ps-0f67350,GCP,2026-05,0.0,0.0,4130228,51.45,Pub/Sub,Data pipeline
+Data-Science,gcs-04a8439,GCP,2026-05,0.0,120.4,1952213,21.54,Cloud Storage,Temp processing bucket
+Compliance-Audit,s3-0a41751,AWS,2026-05,0.0,161.6,329160,13.7,S3,Artifact storage
+Shared-Services,r53-0b2b508,AWS,2026-05,0.0,0.0,2882983,4.06,Route 53,Health checks
+Security-Ops,eks-0190684,AWS,2026-05,258.3,0.0,0,747.43,EKS,Production K8s cluster
+Production-Secondary,redis-0ffb272,AZURE,2026-05,414.4,0.0,0,479.29,Azure Cache for Redis,Premium P1 cache
+Staging-Env,fs-010b493,GCP,2026-05,183.1,5.0,12843324,127.52,Firestore,Session store
+Analytics-Platform,clog-0c1a111,GCP,2026-05,0.0,112.0,0,26.14,Cloud Logging,Application logs
+Production-Main,cosmos-002c629,AZURE,2026-05,151.0,20.9,5327171,195.43,Cosmos DB,Event store
+Customer-Portal,ps-045a155,GCP,2026-05,0.0,0.0,14708356,179.47,Pub/Sub,Log forwarding
+Production-Secondary,aks-0887612,AZURE,2026-05,99.8,0.0,0,144.82,AKS,Dev K8s cluster
+Production-Secondary,sqs-06ac317,AWS,2026-05,0.0,0.0,7982136,4.0,SQS,Event notification queue
+Production-Secondary,elb-0937293,AWS,2026-05,206.1,0.0,8623493,61.78,ELB,Application load balancer
+QA-Testing,lam-03df419,AWS,2026-05,0.0,0.0,36283134,245.46,Lambda,Auth token validator
+IoT-Platform,bq-07f6141,GCP,2026-05,0.0,496.5,0,194.81,BigQuery,Data export queries
+Edge-Network,gcs-0302936,GCP,2026-05,0.0,8021.4,2528252,225.52,Cloud Storage,Data lake bucket
+Shared-Services,rds-0f6e315,AWS,2026-05,163.7,44.1,0,139.83,RDS,db.t3.large development DB
+Finance-Systems,func-0826413,AZURE,2026-05,0.0,0.0,3018071,43.63,Azure Functions,API handlers
+DR-Recovery,appi-0faf736,AZURE,2026-05,0.0,0.0,8357434,101.5,Application Insights,Custom metrics
+Security-Ops,ps-0eca484,GCP,2026-05,0.0,0.0,13583675,171.88,Pub/Sub,Event streaming
+Security-Ops,sns-0188907,AWS,2026-05,0.0,0.0,4155648,1.98,SNS,Alert notifications
+IoT-Platform,fs-06ab458,GCP,2026-05,338.6,9.3,22878037,232.08,Firestore,Session store
+Analytics-Platform,csp-0b45210,GCP,2026-05,221.3,32.3,15606080,1345.17,Cloud Spanner,Global transaction DB
+Data-Science,gcf-07e4298,GCP,2026-05,0.0,0.0,4479113,65.55,Cloud Functions,Auth handlers
+Data-Science,rds-04e4902,AWS,2026-05,238.8,69.3,0,210.78,RDS,db.t3.large development DB
+Customer-Portal,blob-0259159,AZURE,2026-05,0.0,783.7,1890341,124.5,Blob Storage,Media content
+Partner-Integration,appi-03a3584,AZURE,2026-05,0.0,0.0,21278443,256.6,Application Insights,APM telemetry
+Data-Science,i-013c432,AWS,2026-05,179.6,0.0,0,622.41,EC2,m5.2xlarge batch processor
+Finance-Systems,gcf-0c5d229,GCP,2026-05,0.0,0.0,4849461,70.13,Cloud Functions,Data triggers
+DevOps-Central,vm-00dd933,AZURE,2026-05,284.9,0.0,0,167.43,Virtual Machines,D2s v3 utility server
+DevOps-Central,blob-0431268,AZURE,2026-05,0.0,1107.5,0,104.67,Blob Storage,Security audit logs
+Compliance-Audit,ebs-1114137,AWS,2026-05,0.0,85.1,0,10.17,EBS,gp3 volumes staging
+Analytics-Platform,cdns-0738745,GCP,2026-05,0.0,0.0,5539562,8.51,Cloud DNS,DNS zones
+Internal-Tools,s3-0751248,AWS,2026-05,0.0,2728.2,26233,58.91,S3,Backup storage bucket
+QA-Testing,cf-03e3566,AWS,2026-05,0.0,0.0,36842687,185.42,CloudFront,CDN media distribution
+Finance-Systems,clog-1076168,GCP,2026-05,0.0,69.3,0,16.83,Cloud Logging,Audit logs
+Analytics-Platform,aks-00bf283,AZURE,2026-05,210.0,0.0,0,959.64,AKS,Production K8s cluster
+Analytics-Platform,ado-0c1c621,AZURE,2026-05,0.0,30.6,0,7.46,Azure DevOps,Artifacts storage
+Internal-Tools,cf-0dbb199,AWS,2026-05,0.0,0.0,67223474,315.72,CloudFront,CDN media distribution
+Finance-Systems,csql-0f2e549,GCP,2026-05,264.1,73.9,0,313.43,Cloud SQL,PostgreSQL replica
+Security-Ops,lam-0f58332,AWS,2026-05,0.0,0.0,443859,3.28,Lambda,Cron job runner
+DevOps-Central,sqldb-00e4234,AZURE,2026-05,192.9,68.7,0,315.26,SQL Database,Standard S3 production
+Internal-Tools,ec-0d42588,AWS,2026-05,176.8,0.0,0,120.08,ElastiCache,Redis production cluster
+Marketing-Platform,rds-0f2b947,AWS,2026-05,135.3,39.7,0,158.81,RDS,db.t3.medium MySQL staging
+ML-Training,i-0368473,AWS,2026-05,229.2,0.0,0,200.32,EC2,m5.large monitoring server
+Analytics-Platform,clog-0d05888,GCP,2026-05,0.0,42.1,0,10.35,Cloud Logging,Audit logs
+Internal-Tools,ec-0c53926,AWS,2026-05,94.6,0.0,0,68.26,ElastiCache,Redis production cluster
+Mobile-Backend,kin-032d614,AWS,2026-05,185.7,0.0,7586393,109.29,Kinesis,Data stream ingestion
+Security-Ops,lam-0b97493,AWS,2026-05,0.0,0.0,1510555,10.51,Lambda,Image resizer
+Compliance-Audit,rs-0e67494,AWS,2026-05,299.2,850.4,0,1504.53,Redshift,Data warehouse cluster
+Data-Science,aks-0150773,AZURE,2026-05,80.7,0.0,0,123.39,AKS,Dev K8s cluster
+Security-Ops,ecs-0f99165,AWS,2026-05,172.4,0.0,0,296.74,ECS,Fargate API cluster
+Security-Ops,nat-017e771,AWS,2026-05,281.6,0.0,0,62.08,NAT Gateway,Staging VPC NAT
+DR-Recovery,appi-0d8e996,AZURE,2026-05,0.0,0.0,24052511,284.88,Application Insights,APM telemetry
+Finance-Systems,aks-0bf9833,AZURE,2026-05,67.9,0.0,0,98.3,AKS,Dev K8s cluster
+DevOps-Central,vm-00df422,AZURE,2026-05,280.0,0.0,0,82.1,Virtual Machines,B2s development VM
+Edge-Network,gcf-030b202,GCP,2026-05,0.0,0.0,3464524,49.17,Cloud Functions,Data triggers
+Partner-Integration,rds-08a3964,AWS,2026-05,203.2,144.6,0,388.39,RDS,db.r5.large PostgreSQL replica
+Compliance-Audit,s3-0c98607,AWS,2026-05,0.0,195.7,372740,16.36,S3,Artifact storage
+Finance-Systems,rds-023e525,AWS,2026-05,183.3,256.9,0,800.88,RDS,db.r5.2xlarge Aurora cluster
+Analytics-Platform,vai-060a544,GCP,2026-05,83.3,0.0,0,426.61,Vertex AI,AutoML jobs
+Finance-Systems,appi-0fce421,AZURE,2026-05,0.0,0.0,21008013,259.58,Application Insights,APM telemetry
+Customer-Portal,redis-0260701,AZURE,2026-05,391.8,0.0,0,197.86,Azure Cache for Redis,Standard C2 cache
+Finance-Systems,acr-0224993,AZURE,2026-05,0.0,114.1,219692,70.99,Container Registry,Docker image registry
+IoT-Platform,gke-035d930,GCP,2026-05,1238.1,0.0,0,2458.44,GKE,GPU node pool
+Data-Science,i-09a3137,AWS,2026-05,151.4,0.0,0,263.62,EC2,r5.xlarge cache server
+Marketing-Platform,rds-01e4174,AWS,2026-05,256.9,178.8,0,490.37,RDS,db.r5.large PostgreSQL replica
+ML-Training,ec-0ee1247,AWS,2026-05,262.5,0.0,0,178.42,ElastiCache,Redis production cluster
+Production-Secondary,sqs-0086923,AWS,2026-05,0.0,0.0,9259797,4.46,SQS,Event notification queue
+Edge-Network,gke-0ac4487,GCP,2026-05,749.2,0.0,0,1485.79,GKE,ML training cluster
+Internal-Tools,aks-08d9511,AZURE,2026-05,445.9,0.0,0,681.08,AKS,Staging K8s cluster
+Partner-Integration,ado-0b3b205,AZURE,2026-05,262.0,0.0,0,129.54,Azure DevOps,Pipelines hosted
+Partner-Integration,rds-09ee347,AWS,2026-05,243.0,175.4,0,479.03,RDS,db.r5.large PostgreSQL replica
+DevOps-Central,ec-0a03550,AWS,2026-05,275.2,0.0,0,192.13,ElastiCache,Redis production cluster
+Production-Secondary,fs-1006849,GCP,2026-05,344.9,25.4,14751270,194.38,Firestore,User profiles DB
+Analytics-Platform,bq-00a9545,GCP,2026-05,0.0,4177.6,0,1618.19,BigQuery,Analytics data warehouse
+Staging-Env,ps-0e3b104,GCP,2026-05,0.0,0.0,4787443,58.99,Pub/Sub,Data pipeline
+Shared-Services,rds-09c6142,AWS,2026-05,226.5,161.5,0,442.05,RDS,db.r5.large PostgreSQL replica
+Security-Ops,vai-04fa668,GCP,2026-05,66.2,0.0,0,323.9,Vertex AI,AutoML jobs
+Marketing-Platform,gke-05a9143,GCP,2026-05,667.8,0.0,0,1264.62,GKE,ML training cluster
+Compliance-Audit,i-03a0994,AWS,2026-05,261.0,0.0,0,222.98,EC2,m5.large monitoring server
+Data-Science,gcs-043a104,GCP,2026-05,0.0,182.2,2949622,32.92,Cloud Storage,Temp processing bucket
+Compliance-Audit,ecs-0b5e734,AWS,2026-05,185.7,0.0,0,331.18,ECS,Fargate worker cluster
+Edge-Network,elb-060d300,AWS,2026-05,294.3,0.0,4263561,60.75,ELB,Classic load balancer
+Customer-Portal,func-1175826,AZURE,2026-05,0.0,0.0,840844,12.81,Azure Functions,Webhook processor
+Production-Main,blob-0efc134,AZURE,2026-05,0.0,1189.6,2979942,146.38,Blob Storage,Build artifacts
+Finance-Systems,sb-0af7412,AZURE,2026-05,0.0,0.0,8788887,21.52,Service Bus,Standard messaging
+Security-Ops,gcs-0cba289,GCP,2026-05,0.0,1269.3,31322,28.72,Cloud Storage,Backup bucket
+Edge-Network,vpn-0800570,AWS,2026-05,277.4,0.0,0,67.78,VPN Gateway,Client VPN endpoint
+ML-Training,i-0b05946,AWS,2026-05,219.4,0.0,0,721.41,EC2,r5.2xlarge database server
+Analytics-Platform,ado-00c6175,AZURE,2026-05,159.5,0.0,0,79.69,Azure DevOps,Pipelines hosted
+Production-Secondary,ecs-0d99511,AWS,2026-05,80.1,0.0,0,149.0,ECS,Fargate batch cluster
+Finance-Systems,s3-0ffa665,AWS,2026-05,0.0,1839.3,2862773,128.61,S3,Media content bucket
+Partner-Integration,ps-0eee659,GCP,2026-05,0.0,0.0,15986190,193.19,Pub/Sub,Event streaming
+Security-Ops,sentinel-08ca167,AZURE,2026-05,0.0,0.0,21543316,530.9,Microsoft Sentinel,SIEM detection
+Internal-Tools,lam-02c7649,AWS,2026-05,0.0,0.0,464847,3.37,Lambda,Cron job runner
+Customer-Portal,ses-0288805,AWS,2026-05,0.0,0.0,215067,0.26,SES,Marketing email
+Marketing-Platform,vai-0994295,GCP,2026-05,204.3,0.0,2177281,413.17,Vertex AI,Model serving endpoints
+Staging-Env,bq-00fc800,GCP,2026-05,0.0,745.2,0,285.45,BigQuery,BI reporting views
+Shared-Services,cosmos-05d3731,AZURE,2026-05,187.3,28.0,6807422,246.78,Cosmos DB,Event store
+Finance-Systems,blob-0ae8718,AZURE,2026-05,0.0,2520.6,23978,71.52,Blob Storage,Backup storage
+Staging-Env,bq-09f5742,GCP,2026-05,0.0,833.2,0,316.85,BigQuery,BI reporting views
+Mobile-Backend,kv-065f722,AZURE,2026-05,0.0,0.0,152922,0.45,Key Vault,Certificate store
+Data-Science,rds-0133470,AWS,2026-05,257.2,70.0,0,216.18,RDS,db.t3.large development DB
+Analytics-Platform,cr-0943616,GCP,2026-05,142.6,0.0,585320,181.53,Cloud Run,ETL pipeline service
+Edge-Network,sns-065d432,AWS,2026-05,0.0,0.0,3459047,1.69,SNS,Alert notifications
+Staging-Env,gke-0774882,GCP,2026-05,229.5,0.0,0,665.53,GKE,Production API cluster
+Security-Ops,bq-0ea7997,GCP,2026-05,0.0,806.8,0,316.16,BigQuery,BI reporting views
+Customer-Portal,blob-0851669,AZURE,2026-05,0.0,1388.5,0,135.7,Blob Storage,Security audit logs
+DevOps-Central,cosmos-00ee239,AZURE,2026-05,280.2,19.8,5752013,182.63,Cosmos DB,Config store
+Production-Main,i-0a7c855,AWS,2026-05,293.6,0.0,0,21.15,EC2,t3.micro bastion host
+DevOps-Central,vm-090b907,AZURE,2026-05,366.7,0.0,0,107.25,Virtual Machines,B2s development VM
+Mobile-Backend,vm-0342261,AZURE,2026-05,189.0,0.0,0,55.05,Virtual Machines,B2s development VM
+Partner-Integration,azmon-0cc4223,AZURE,2026-05,0.0,66.1,8527005,89.71,Azure Monitor,Logs and metrics
+DevOps-Central,kv-0966849,AZURE,2026-05,0.0,0.0,109496,0.32,Key Vault,Certificate store
+QA-Testing,elb-0c75777,AWS,2026-05,206.7,0.0,2809942,39.21,ELB,Classic load balancer
+QA-Testing,lam-0e97658,AWS,2026-05,0.0,0.0,899799,6.02,Lambda,Webhook processor
+Shared-Services,func-0ced650,AZURE,2026-05,0.0,0.0,1127895,17.11,Azure Functions,Webhook processor
+Shared-Services,ado-0524335,AZURE,2026-05,190.0,0.0,0,90.68,Azure DevOps,Pipelines hosted
+Partner-Integration,azmon-058d378,AZURE,2026-05,0.0,91.3,11795092,127.02,Azure Monitor,Logs and metrics
+Shared-Services,appi-05e6663,AZURE,2026-05,0.0,0.0,16357016,204.53,Application Insights,APM telemetry
+QA-Testing,ec-1136274,AWS,2026-05,237.3,0.0,0,165.53,ElastiCache,Redis production cluster
+Production-Main,lam-0e06405,AWS,2026-05,0.0,0.0,10676821,74.2,Lambda,Data transformer
+Compliance-Audit,i-0d15800,AWS,2026-05,230.1,0.0,0,322.73,EC2,c5.xlarge compute worker
+Marketing-Platform,i-0dcc735,AWS,2026-05,198.2,0.0,0,175.0,EC2,m5.large monitoring server
+Production-Main,cdns-0ac8252,GCP,2026-05,0.0,0.0,7996582,11.77,Cloud DNS,DNS zones
+Production-Secondary,app-0466740,AZURE,2026-05,402.5,0.0,0,237.4,App Service,Web app P1v3
+DR-Recovery,sqldb-02f5967,AZURE,2026-05,300.0,209.0,0,1154.5,SQL Database,Premium P1 analytics
+Staging-Env,gke-0f11337,GCP,2026-05,955.1,0.0,0,1915.47,GKE,ML training cluster
+DevOps-Central,appi-09ca610,AZURE,2026-05,0.0,0.0,15130388,185.47,Application Insights,APM telemetry
+Marketing-Platform,gke-090f342,GCP,2026-05,1392.7,0.0,0,2762.47,GKE,GPU node pool
+Marketing-Platform,rs-01d1175,AWS,2026-05,0.0,0.0,2246351,112.47,Redshift,Spectrum queries
+Marketing-Platform,gcf-0d8a232,GCP,2026-05,0.0,0.0,2096293,29.58,Cloud Functions,Auth handlers
+Data-Science,ddb-0143420,AWS,2026-05,182.3,26.9,40119697,282.27,DynamoDB,Cache table
+Production-Main,aks-107b512,AZURE,2026-05,625.4,0.0,0,946.71,AKS,Staging K8s cluster
+ML-Training,rs-0942720,AWS,2026-05,0.0,0.0,1636590,81.8,Redshift,Spectrum queries
+Customer-Portal,clog-082d219,GCP,2026-05,0.0,171.8,0,39.5,Cloud Logging,Application logs
+Customer-Portal,vpn-0282677,AWS,2026-05,200.6,0.0,0,50.75,VPN Gateway,Client VPN endpoint
+Production-Main,s3-0016611,AWS,2026-05,0.0,272.9,558759,23.06,S3,Artifact storage
+Data-Science,gcf-0f09760,GCP,2026-05,0.0,0.0,3823376,56.48,Cloud Functions,Auth handlers
+Data-Science,ses-014a460,AWS,2026-05,0.0,0.0,697922,0.82,SES,Transactional email
+Staging-Env,fs-0414599,GCP,2026-05,236.4,6.7,16252862,173.82,Firestore,Session store
+Analytics-Platform,redis-00c1155,AZURE,2026-05,121.4,0.0,0,144.6,Azure Cache for Redis,Premium P1 cache
+Production-Secondary,aks-0057749,AZURE,2026-05,107.7,0.0,0,466.63,AKS,Production K8s cluster
+Production-Secondary,appi-10d8998,AZURE,2026-05,0.0,0.0,11918262,149.84,Application Insights,APM telemetry
+Staging-Env,fs-0f41779,GCP,2026-05,590.9,41.4,23405210,328.69,Firestore,User profiles DB
+Finance-Systems,app-0d8b965,AZURE,2026-05,225.6,0.0,0,34.21,App Service,Web app B1
+Compliance-Audit,s3-1109492,AWS,2026-05,0.0,310.9,610162,25.21,S3,Artifact storage
+Data-Science,gcf-0117841,GCP,2026-05,0.0,0.0,3044408,44.22,Cloud Functions,Auth handlers
+Partner-Integration,df-03b8762,GCP,2026-05,458.3,0.0,0,1070.9,Dataflow,Streaming pipeline
+Internal-Tools,gcf-05f0371,GCP,2026-05,0.0,0.0,4202268,60.37,Cloud Functions,Auth handlers
+Analytics-Platform,gcs-0561333,GCP,2026-05,0.0,4351.3,107132,96.01,Cloud Storage,Backup bucket
+Security-Ops,lam-0a77629,AWS,2026-05,0.0,0.0,10143810,68.66,Lambda,Data transformer
+Staging-Env,gcs-085e743,GCP,2026-05,0.0,6259.8,15657,60.03,Cloud Storage,Archive bucket
+Internal-Tools,lam-0a62935,AWS,2026-05,0.0,0.0,7236786,49.44,Lambda,Data transformer
+Finance-Systems,blob-0f8b380,AZURE,2026-05,0.0,621.8,1517292,95.38,Blob Storage,Media content
+Staging-Env,cdns-064f880,GCP,2026-05,0.0,0.0,6266687,9.49,Cloud DNS,DNS zones
+Partner-Integration,mem-0b49465,GCP,2026-05,101.8,0.0,0,72.57,Memorystore,Redis staging cache
+Data-Science,ps-0d84890,GCP,2026-05,0.0,0.0,4966124,58.83,Pub/Sub,Event streaming
+Analytics-Platform,gcs-08d5306,GCP,2026-05,0.0,982.1,989343,70.69,Cloud Storage,Media assets bucket
+Edge-Network,sns-0adf491,AWS,2026-05,0.0,0.0,5319445,2.51,SNS,Alert notifications
+Edge-Network,ebs-072d290,AWS,2026-05,0.0,172.8,0,20.57,EBS,gp3 volumes production
+Staging-Env,df-0e86737,GCP,2026-05,230.1,0.0,0,553.01,Dataflow,Streaming pipeline
+Customer-Portal,vpn-080b733,AWS,2026-05,328.2,0.0,0,82.68,VPN Gateway,Client VPN endpoint
+Edge-Network,ps-05b4841,GCP,2026-05,0.0,0.0,12673420,152.39,Pub/Sub,Log forwarding
+Compliance-Audit,sns-0c1d686,AWS,2026-05,0.0,0.0,5260889,2.48,SNS,Alert notifications
+Analytics-Platform,cr-04f2770,GCP,2026-05,164.4,0.0,646526,205.56,Cloud Run,ETL pipeline service
+Marketing-Platform,ps-0d0f145,GCP,2026-05,0.0,0.0,6671260,80.21,Pub/Sub,Data pipeline
+Finance-Systems,vpn-0b15944,AWS,2026-05,257.2,0.0,0,64.59,VPN Gateway,Client VPN endpoint
+IoT-Platform,bq-0357916,GCP,2026-05,0.0,583.2,0,219.88,BigQuery,Data export queries
+Analytics-Platform,clog-00b3386,GCP,2026-05,0.0,76.9,0,18.48,Cloud Logging,Audit logs
+Partner-Integration,elb-0b31940,AWS,2026-05,209.9,0.0,8901968,61.58,ELB,Application load balancer
+Finance-Systems,sqldb-020e330,AZURE,2026-05,253.4,174.0,0,959.9,SQL Database,Premium P1 analytics
+Data-Science,mem-0d94995,GCP,2026-05,269.1,0.0,0,188.17,Memorystore,Redis production cache
+Staging-Env,gcs-09d1780,GCP,2026-05,0.0,3009.5,1004081,84.92,Cloud Storage,Data lake bucket
+Production-Main,ec-000c489,AWS,2026-05,252.4,0.0,0,180.28,ElastiCache,Redis production cluster
+Compliance-Audit,vpn-0617551,AWS,2026-05,260.0,0.0,0,66.9,VPN Gateway,Client VPN endpoint
+Shared-Services,sb-09c5978,AZURE,2026-05,267.9,0.0,3763818,202.41,Service Bus,Premium messaging
+Shared-Services,func-01cb238,AZURE,2026-05,0.0,0.0,169285,2.39,Azure Functions,Timer triggers
+QA-Testing,lam-0ca7303,AWS,2026-05,0.0,0.0,2082987,14.09,Lambda,Image resizer
+DevOps-Central,appi-1091671,AZURE,2026-05,0.0,0.0,26715574,319.9,Application Insights,APM telemetry
+DevOps-Central,appi-0d28385,AZURE,2026-05,0.0,0.0,6622517,81.63,Application Insights,Custom metrics
+Partner-Integration,df-0ade476,GCP,2026-05,369.5,0.0,0,864.92,Dataflow,Streaming pipeline
+Security-Ops,ecs-0ef6702,AWS,2026-05,199.7,0.0,0,356.69,ECS,Fargate API cluster
+DR-Recovery,fd-02ef948,AZURE,2026-05,0.0,0.0,21255735,152.97,Front Door,Global load balancer
+Shared-Services,vm-0fe0559,AZURE,2026-05,393.2,0.0,0,453.18,Virtual Machines,D4s v3 CI runner
+Partner-Integration,sqldb-0e15863,AZURE,2026-05,228.0,165.8,0,934.81,SQL Database,Premium P1 analytics
+Customer-Portal,vm-0b93566,AZURE,2026-05,220.6,0.0,0,67.17,Virtual Machines,B2s development VM
+Finance-Systems,app-063b847,AZURE,2026-05,319.2,0.0,0,374.5,App Service,API app P2v3
+Edge-Network,vpn-0ce6719,AWS,2026-05,133.5,0.0,0,69.15,VPN Gateway,Site-to-site VPN
+Compliance-Audit,rds-0bdd884,AWS,2026-05,420.5,119.0,0,358.77,RDS,db.t3.large development DB
+DevOps-Central,azmon-061e582,AZURE,2026-05,0.0,121.1,16112485,167.97,Azure Monitor,Logs and metrics
+Marketing-Platform,i-0c1b224,AWS,2026-05,162.5,0.0,0,134.55,EC2,t3.large application server
+Shared-Services,func-0be4858,AZURE,2026-05,0.0,0.0,2655715,38.96,Azure Functions,API handlers
+Customer-Portal,ses-0a5c461,AWS,2026-05,0.0,0.0,199354,0.24,SES,Marketing email
+Customer-Portal,cosmos-04b7344,AZURE,2026-05,251.8,18.2,5276879,165.89,Cosmos DB,Config store
+Partner-Integration,sqldb-0e96563,AZURE,2026-05,452.7,164.6,0,738.94,SQL Database,Standard S3 production
+QA-Testing,lam-10dd814,AWS,2026-05,0.0,0.0,1286281,8.83,Lambda,Webhook processor
+Partner-Integration,appi-097e230,AZURE,2026-05,0.0,0.0,21601907,263.55,Application Insights,APM telemetry
+Staging-Env,gke-0463966,GCP,2026-05,132.5,0.0,0,390.11,GKE,Production API cluster
+QA-Testing,lam-1169721,AWS,2026-05,0.0,0.0,26843487,187.41,Lambda,Auth token validator
+Edge-Network,sns-0f3e442,AWS,2026-05,0.0,0.0,2624259,1.28,SNS,Alert notifications
+Analytics-Platform,cr-0769806,GCP,2026-05,183.7,0.0,802783,237.54,Cloud Run,ETL pipeline service
+Compliance-Audit,s3-0d2d241,AWS,2026-05,0.0,23.9,11667591,73.53,S3,Static website hosting
+Internal-Tools,nat-1021535,AWS,2026-05,141.4,0.0,0,30.82,NAT Gateway,Dev VPC NAT
+Data-Science,aks-014f990,AZURE,2026-05,203.3,0.0,0,898.53,AKS,Production K8s cluster
+Security-Ops,s3-087b902,AWS,2026-05,0.0,2594.2,155730,61.62,S3,Log archive bucket
+Production-Secondary,ecs-0598501,AWS,2026-05,116.4,0.0,0,204.57,ECS,Fargate worker cluster
+Production-Secondary,blob-005f915,AZURE,2026-05,0.0,817.1,1970328,125.81,Blob Storage,Media content
+Analytics-Platform,gcs-0978625,GCP,2026-05,0.0,655.0,642400,45.27,Cloud Storage,Media assets bucket
+Compliance-Audit,s3-104d117,AWS,2026-05,0.0,157.6,307942,13.49,S3,Artifact storage
+Security-Ops,mem-0162208,GCP,2026-05,124.6,0.0,0,89.94,Memorystore,Redis staging cache
+Data-Science,i-0137554,AWS,2026-05,289.0,0.0,0,240.85,EC2,t3.large application server
+Security-Ops,sqs-0194667,AWS,2026-05,0.0,0.0,19213263,9.08,SQS,Order processing queue
+Mobile-Backend,ebs-0898961,AWS,2026-05,0.0,2180.3,0,92.46,EBS,st1 volumes archive
+Production-Main,lam-0e1f721,AWS,2026-05,0.0,0.0,7751085,51.42,Lambda,Data transformer
+Production-Secondary,eh-006c756,AZURE,2026-05,231.4,0.0,9419739,99.3,Event Hubs,Standard throughput units
+Finance-Systems,app-0bbc103,AZURE,2026-05,300.1,0.0,0,44.48,App Service,Web app B1
+Data-Science,clog-092e252,GCP,2026-05,0.0,94.0,0,22.09,Cloud Logging,Audit logs
+Compliance-Audit,sm-0632353,AWS,2026-05,0.0,0.0,351881,1.35,Secrets Manager,Application secrets
+Mobile-Backend,vm-0813383,AZURE,2026-05,386.9,0.0,0,533.99,Virtual Machines,F4s v2 compute node
+Production-Secondary,ps-009b435,GCP,2026-05,0.0,0.0,8117228,101.02,Pub/Sub,Event streaming
+Shared-Services,ado-0fd5860,AZURE,2026-05,0.0,29.1,0,6.92,Azure DevOps,Artifacts storage
+Analytics-Platform,gke-0ec0794,GCP,2026-05,1276.5,0.0,0,2478.62,GKE,GPU node pool
+Staging-Env,cdns-010d688,GCP,2026-05,0.0,0.0,5984964,8.65,Cloud DNS,DNS zones
+Internal-Tools,vpn-02d0237,AWS,2026-05,183.8,0.0,0,45.99,VPN Gateway,Client VPN endpoint
+Marketing-Platform,gke-01f2581,GCP,2026-05,145.1,0.0,0,414.64,GKE,Batch processing cluster
+DevOps-Central,redis-0746127,AZURE,2026-05,281.6,0.0,0,328.1,Azure Cache for Redis,Premium P1 cache
+Edge-Network,r53-0323539,AWS,2026-05,0.0,0.0,15678029,23.43,Route 53,DNS hosting
+Production-Main,r53-0c3e737,AWS,2026-05,0.0,0.0,3956506,5.76,Route 53,Health checks
+Finance-Systems,cr-0231576,GCP,2026-05,210.4,0.0,4466964,319.12,Cloud Run,API gateway service
+Security-Ops,vpn-017d779,AWS,2026-05,255.3,0.0,0,61.89,VPN Gateway,Client VPN endpoint
+Compliance-Audit,rds-0914885,AWS,2026-05,198.1,142.6,0,516.03,RDS,db.r5.xlarge PostgreSQL primary
+Internal-Tools,ec-0a53778,AWS,2026-05,184.0,0.0,0,132.05,ElastiCache,Redis production cluster
+Production-Secondary,appi-0fa6211,AZURE,2026-05,0.0,0.0,6872518,87.29,Application Insights,APM telemetry
+DevOps-Central,kv-00d5790,AZURE,2026-05,0.0,0.0,122302,0.35,Key Vault,Certificate store
+Mobile-Backend,vm-09e4739,AZURE,2026-05,231.6,0.0,0,803.46,Virtual Machines,E8s v3 memory-optimized
+IoT-Platform,gke-1010325,GCP,2026-05,192.9,0.0,0,544.15,GKE,Batch processing cluster
+ML-Training,ebs-0974587,AWS,2026-05,0.0,223.6,0,132.22,EBS,io2 volumes database
+Partner-Integration,vai-0d58936,GCP,2026-05,270.5,0.0,0,1382.16,Vertex AI,Training pipelines
+Partner-Integration,azmon-0cbf470,AZURE,2026-05,0.0,95.4,12800015,132.04,Azure Monitor,Logs and metrics
+Production-Main,cdns-004c833,GCP,2026-05,0.0,0.0,5868807,8.33,Cloud DNS,DNS zones
+Production-Secondary,csql-10b0577,GCP,2026-05,142.7,41.8,0,229.29,Cloud SQL,PostgreSQL primary
+Production-Main,i-0e83752,AWS,2026-05,191.2,0.0,0,637.4,EC2,m5.2xlarge batch processor
+Production-Main,vai-0c2d231,GCP,2026-05,368.8,0.0,4163199,775.47,Vertex AI,Model serving endpoints
+Shared-Services,vm-0ebb781,AZURE,2026-05,345.9,0.0,0,419.76,Virtual Machines,D4s v3 CI runner
+Production-Main,vm-003d976,AZURE,2026-05,310.7,0.0,0,573.06,Virtual Machines,E4s v3 SIEM collector
+Compliance-Audit,rds-1171475,AWS,2026-05,338.9,248.9,0,681.25,RDS,db.r5.large PostgreSQL replica
+Marketing-Platform,vai-049d843,GCP,2026-05,149.0,0.0,0,715.36,Vertex AI,Training pipelines
+Finance-Systems,gcf-0802515,GCP,2026-05,0.0,0.0,881929,12.97,Cloud Functions,Scheduled tasks
+Partner-Integration,redis-0b29754,AZURE,2026-05,163.8,0.0,0,187.05,Azure Cache for Redis,Premium P1 cache
+Security-Ops,vai-05da671,GCP,2026-05,105.9,0.0,0,513.93,Vertex AI,AutoML jobs
+Shared-Services,rds-088e703,AWS,2026-05,148.1,207.4,0,629.0,RDS,db.r5.2xlarge Aurora cluster
+Edge-Network,vai-089b961,GCP,2026-05,228.3,0.0,2539384,490.21,Vertex AI,Model serving endpoints
+QA-Testing,lam-04fb414,AWS,2026-05,0.0,0.0,2169992,14.19,Lambda,Image resizer
+Partner-Integration,kin-03c3921,AWS,2026-05,316.5,0.0,13321137,186.8,Kinesis,Data stream ingestion
+Production-Secondary,sqldb-09a8374,AZURE,2026-05,193.4,67.2,0,308.39,SQL Database,Standard S3 production
+DevOps-Central,r53-0abf412,AWS,2026-05,0.0,0.0,2329723,3.37,Route 53,Health checks
+Internal-Tools,vai-02e9702,GCP,2026-05,262.4,0.0,2938701,547.79,Vertex AI,Model serving endpoints
+Staging-Env,gcf-00f8446,GCP,2026-05,0.0,0.0,814964,11.8,Cloud Functions,Scheduled tasks
+Customer-Portal,cr-0279346,GCP,2026-05,147.7,0.0,625324,183.18,Cloud Run,ETL pipeline service
+Data-Science,gke-1160915,GCP,2026-05,1235.5,0.0,0,2308.73,GKE,GPU node pool
+Marketing-Platform,cr-0816644,GCP,2026-05,255.2,0.0,5569713,386.13,Cloud Run,API gateway service
+Data-Science,cosmos-0e72317,AZURE,2026-05,290.5,40.0,9929538,365.39,Cosmos DB,Event store
+Marketing-Platform,cr-01f6471,GCP,2026-05,273.1,0.0,5539755,391.0,Cloud Run,API gateway service
+IoT-Platform,csql-034c176,GCP,2026-05,344.7,96.7,0,521.7,Cloud SQL,PostgreSQL primary
+Production-Secondary,ec-0bb0589,AWS,2026-05,418.6,0.0,0,144.54,ElastiCache,Redis staging cluster
+Mobile-Backend,fd-0ef5396,AZURE,2026-05,0.0,0.0,11379816,86.87,Front Door,Global load balancer
+Mobile-Backend,acr-0340268,AZURE,2026-05,0.0,63.1,121193,39.99,Container Registry,Docker image registry
+Mobile-Backend,ebs-0b07495,AWS,2026-05,0.0,1153.3,0,49.22,EBS,st1 volumes archive
+Shared-Services,clog-10eb198,GCP,2026-05,0.0,78.9,0,18.97,Cloud Logging,Audit logs
+Production-Secondary,mem-0095546,GCP,2026-05,271.3,0.0,0,193.87,Memorystore,Redis production cache
+Internal-Tools,ddb-0a2f287,AWS,2026-05,229.9,16.5,25986386,175.14,DynamoDB,Session store table
+Staging-Env,gcf-07b5689,GCP,2026-05,0.0,0.0,3070576,44.89,Cloud Functions,Auth handlers
+Partner-Integration,sm-0a9b348,AWS,2026-05,0.0,0.0,439179,1.68,Secrets Manager,Application secrets
+DR-Recovery,appi-0da9194,AZURE,2026-05,0.0,0.0,6800875,79.76,Application Insights,Custom metrics
+DR-Recovery,appi-0e3a902,AZURE,2026-05,0.0,0.0,7025571,87.8,Application Insights,Custom metrics
+Production-Main,vm-0522364,AZURE,2026-05,187.0,0.0,0,227.05,Virtual Machines,D4s v3 CI runner
+Mobile-Backend,sb-0e69292,AZURE,2026-05,0.0,0.0,4618484,11.85,Service Bus,Standard messaging
+Production-Main,vm-003c553,AZURE,2026-05,390.5,0.0,0,533.95,Virtual Machines,F4s v2 compute node
+Staging-Env,vai-07a5769,GCP,2026-05,152.0,0.0,0,750.63,Vertex AI,Training pipelines
+Compliance-Audit,rs-0584267,AWS,2026-05,0.0,0.0,1636089,77.36,Redshift,Spectrum queries
+Edge-Network,ec-0e4b931,AWS,2026-05,343.8,0.0,0,251.54,ElastiCache,Redis production cluster
+ML-Training,rds-0b52197,AWS,2026-05,217.7,246.6,0,493.75,RDS,db.m5.xlarge analytics DB
+DevOps-Central,sb-00d7881,AZURE,2026-05,267.0,0.0,3749919,201.57,Service Bus,Premium messaging
+IoT-Platform,csql-0fbe637,GCP,2026-05,476.6,128.8,0,731.17,Cloud SQL,PostgreSQL primary
+Marketing-Platform,i-079f164,AWS,2026-05,223.1,0.0,0,366.31,EC2,r5.xlarge cache server
+Partner-Integration,gcs-0f81901,GCP,2026-05,0.0,6698.8,16873,65.33,Cloud Storage,Archive bucket
+Production-Main,cf-090e801,AWS,2026-05,0.0,0.0,16018297,77.08,CloudFront,CDN API distribution
+Edge-Network,vpn-0a43272,AWS,2026-05,216.7,0.0,0,53.05,VPN Gateway,Client VPN endpoint
+ML-Training,sqs-0fc9335,AWS,2026-05,0.0,0.0,196555,0.09,SQS,Dead letter queue
+Partner-Integration,appi-064d380,AZURE,2026-05,0.0,0.0,20249786,258.69,Application Insights,APM telemetry
+DevOps-Central,acr-00d8552,AZURE,2026-05,0.0,79.4,162038,51.33,Container Registry,Docker image registry
+Shared-Services,fd-0c84968,AZURE,2026-05,0.0,0.0,22280798,159.45,Front Door,Global load balancer
+Security-Ops,vai-03f8402,GCP,2026-05,69.4,0.0,0,338.01,Vertex AI,AutoML jobs
+DevOps-Central,kv-07d7650,AZURE,2026-05,0.0,0.0,98352,0.28,Key Vault,Certificate store
+Finance-Systems,aks-111d841,AZURE,2026-05,622.7,0.0,0,879.33,AKS,Staging K8s cluster
+Internal-Tools,gcf-0b56804,GCP,2026-05,0.0,0.0,456444,6.57,Cloud Functions,Scheduled tasks
+Internal-Tools,mem-0e40840,GCP,2026-05,217.9,0.0,0,152.01,Memorystore,Redis production cache
+Marketing-Platform,gke-0f28289,GCP,2026-05,638.3,0.0,0,1236.57,GKE,ML training cluster
+Edge-Network,csql-05ea238,GCP,2026-05,369.1,104.8,0,435.95,Cloud SQL,PostgreSQL replica
+Shared-Services,eh-01b3861,AZURE,2026-05,417.8,0.0,17749683,194.35,Event Hubs,Standard throughput units
+Edge-Network,bq-0c3f361,GCP,2026-05,0.0,1903.2,0,709.31,BigQuery,Analytics data warehouse
+Internal-Tools,blob-0d60166,AZURE,2026-05,0.0,3884.8,37822,113.22,Blob Storage,Backup storage
+Partner-Integration,rds-071b467,AWS,2026-05,123.5,36.5,0,143.17,RDS,db.t3.medium MySQL staging
+Staging-Env,bq-0662637,GCP,2026-05,0.0,425.0,0,164.22,BigQuery,BI reporting views
+Production-Main,lam-0ef8919,AWS,2026-05,0.0,0.0,10237861,68.09,Lambda,Data transformer
+Edge-Network,cmon-0f20795,GCP,2026-05,0.0,0.0,6029022,48.43,Cloud Monitoring,Metrics and alerting
+Customer-Portal,ses-0dde104,AWS,2026-05,0.0,0.0,253791,0.31,SES,Marketing email
+Data-Science,ses-04ff620,AWS,2026-05,0.0,0.0,147411,0.17,SES,Marketing email
+Finance-Systems,azmon-0218730,AZURE,2026-05,0.0,69.4,8890988,93.71,Azure Monitor,Logs and metrics
+Edge-Network,lam-0f3f242,AWS,2026-05,0.0,0.0,8061662,52.82,Lambda,Data transformer
+Mobile-Backend,sqs-114d103,AWS,2026-05,0.0,0.0,105201,0.05,SQS,Dead letter queue
+Data-Science,cmon-0119114,GCP,2026-05,0.0,0.0,11414243,87.32,Cloud Monitoring,Metrics and alerting
+Mobile-Backend,aks-0338186,AZURE,2026-05,295.0,0.0,0,1315.34,AKS,Production K8s cluster
+Internal-Tools,gke-0da5170,GCP,2026-05,161.6,0.0,0,473.47,GKE,Production API cluster
+DR-Recovery,appi-0c93294,AZURE,2026-05,0.0,0.0,5669441,68.22,Application Insights,Custom metrics
+Staging-Env,gcs-1188613,GCP,2026-05,0.0,5614.4,1813490,162.13,Cloud Storage,Data lake bucket
+Internal-Tools,eh-104e481,AZURE,2026-05,0.0,172.5,0,41.76,Event Hubs,Capture to storage
+Finance-Systems,eks-07ae725,AWS,2026-05,276.6,0.0,0,805.42,EKS,Production K8s cluster
+Data-Science,mem-0e29480,GCP,2026-05,92.6,0.0,0,67.37,Memorystore,Redis staging cache
+Security-Ops,bq-074c856,GCP,2026-05,0.0,3768.4,0,1445.97,BigQuery,Analytics data warehouse
+Analytics-Platform,vai-0b7a724,GCP,2026-05,80.0,0.0,0,387.47,Vertex AI,AutoML jobs
+Marketing-Platform,rds-0d1a186,AWS,2026-05,210.3,141.9,0,385.68,RDS,db.r5.large PostgreSQL replica
+Production-Main,lam-06c3822,AWS,2026-05,0.0,0.0,11697415,79.2,Lambda,Data transformer
+Shared-Services,vm-01b9536,AZURE,2026-05,306.6,0.0,0,438.45,Virtual Machines,F4s v2 compute node
+Shared-Services,fd-01b4291,AZURE,2026-05,0.0,0.0,15546011,116.0,Front Door,Global load balancer
+Internal-Tools,gcs-049a971,GCP,2026-05,0.0,144.4,2228434,25.63,Cloud Storage,Temp processing bucket
+Internal-Tools,ec-066c806,AWS,2026-05,139.1,0.0,0,99.0,ElastiCache,Redis production cluster
+Production-Main,cmon-0869801,GCP,2026-05,0.0,0.0,8962561,69.5,Cloud Monitoring,Metrics and alerting
+Finance-Systems,rds-0f26468,AWS,2026-05,256.9,282.0,0,575.86,RDS,db.m5.xlarge analytics DB
+Security-Ops,gke-1088434,GCP,2026-05,1025.9,0.0,0,1995.15,GKE,ML training cluster
+Marketing-Platform,vai-01ff426,GCP,2026-05,126.3,0.0,0,605.57,Vertex AI,AutoML jobs
+Production-Secondary,elb-0ab7130,AWS,2026-05,181.4,0.0,7594619,51.56,ELB,Application load balancer
+Internal-Tools,cr-0d98506,GCP,2026-05,113.6,0.0,472415,96.9,Cloud Run,Image processor
+IoT-Platform,bq-0b87482,GCP,2026-05,0.0,1444.4,0,565.0,BigQuery,BI reporting views
+Shared-Services,gcs-04f9594,GCP,2026-05,0.0,934.6,916862,66.01,Cloud Storage,Media assets bucket
+Marketing-Platform,rds-0a0d483,AWS,2026-05,234.8,66.3,0,210.1,RDS,db.t3.large development DB
+Partner-Integration,rds-05a0419,AWS,2026-05,157.2,43.8,0,180.21,RDS,db.t3.medium MySQL staging
+Production-Secondary,app-0468902,AZURE,2026-05,189.9,0.0,0,112.82,App Service,Web app P1v3
+Edge-Network,csql-06f9688,GCP,2026-05,208.7,59.0,0,248.09,Cloud SQL,PostgreSQL replica
+Production-Main,eh-0025680,AZURE,2026-05,144.2,0.0,6187645,67.2,Event Hubs,Standard throughput units
+Marketing-Platform,nat-08ce373,AWS,2026-05,183.8,0.0,0,40.99,NAT Gateway,Staging VPC NAT
+Marketing-Platform,sm-0a87882,AWS,2026-05,0.0,0.0,317084,1.26,Secrets Manager,Application secrets
+Partner-Integration,ado-03a8410,AZURE,2026-05,150.4,0.0,0,73.95,Azure DevOps,Pipelines hosted
+Internal-Tools,rds-0877129,AWS,2026-05,339.4,242.5,0,653.37,RDS,db.r5.large PostgreSQL replica
+DevOps-Central,redis-04b6472,AZURE,2026-05,338.4,0.0,0,402.73,Azure Cache for Redis,Premium P1 cache
+Shared-Services,s3-085d679,AWS,2026-05,0.0,4383.8,870505,143.72,S3,Data lake raw zone
+Production-Secondary,redis-08fd634,AZURE,2026-05,470.1,0.0,0,237.01,Azure Cache for Redis,Standard C2 cache
+Production-Secondary,r53-0754776,AWS,2026-05,0.0,0.0,4169442,6.17,Route 53,Health checks
+QA-Testing,lam-03dd851,AWS,2026-05,0.0,0.0,8844303,58.04,Lambda,API gateway handler
+Edge-Network,vai-0305406,GCP,2026-05,247.8,0.0,2623638,505.3,Vertex AI,Model serving endpoints
+IoT-Platform,cr-0e01602,GCP,2026-05,157.6,0.0,658355,204.56,Cloud Run,ETL pipeline service
+Production-Secondary,csql-0514662,GCP,2026-05,279.6,76.4,0,319.55,Cloud SQL,PostgreSQL replica
+Edge-Network,bq-02ff101,GCP,2026-05,0.0,2202.2,0,842.81,BigQuery,Log analytics
+Mobile-Backend,sqs-0caf152,AWS,2026-05,0.0,0.0,113602,0.06,SQS,Dead letter queue
+ML-Training,ec-0549300,AWS,2026-05,411.3,0.0,0,300.41,ElastiCache,Redis production cluster
+IoT-Platform,bq-0fc4346,GCP,2026-05,0.0,853.0,0,317.72,BigQuery,BI reporting views
+ML-Training,rs-0d61874,AWS,2026-05,192.9,563.0,0,1008.84,Redshift,Data warehouse cluster
+Finance-Systems,csql-09d4523,GCP,2026-05,222.0,63.0,0,336.55,Cloud SQL,PostgreSQL primary
+Mobile-Backend,ado-0337337,AZURE,2026-05,0.0,21.2,0,4.97,Azure DevOps,Artifacts storage
+Production-Secondary,app-0d65909,AZURE,2026-05,360.2,0.0,0,217.45,App Service,Web app P1v3
+Production-Secondary,app-0db8839,AZURE,2026-05,181.4,0.0,0,27.82,App Service,Web app B1
+Partner-Integration,blob-03ad516,AZURE,2026-05,0.0,5726.0,58995,165.05,Blob Storage,Backup storage
+Edge-Network,sns-0c0e157,AWS,2026-05,0.0,0.0,2533452,1.28,SNS,Alert notifications
+Compliance-Audit,i-039c168,AWS,2026-05,214.9,0.0,0,16.1,EC2,t3.micro bastion host
+Mobile-Backend,vm-08df543,AZURE,2026-05,344.5,0.0,0,479.3,Virtual Machines,F4s v2 compute node
+Analytics-Platform,eh-0c1e810,AZURE,2026-05,254.4,0.0,10686000,115.12,Event Hubs,Standard throughput units
+Internal-Tools,s3-05e0714,AWS,2026-05,0.0,2235.8,21173,49.78,S3,Backup storage bucket
+Production-Secondary,r53-0e61207,AWS,2026-05,0.0,0.0,2417411,3.57,Route 53,Health checks
+Internal-Tools,blob-0b2f184,AZURE,2026-05,0.0,1302.1,3449360,164.57,Blob Storage,Build artifacts
+Production-Secondary,aks-1097469,AZURE,2026-05,158.2,0.0,0,698.53,AKS,Production K8s cluster
+Analytics-Platform,redis-0829391,AZURE,2026-05,225.0,0.0,0,270.7,Azure Cache for Redis,Premium P1 cache
+Analytics-Platform,csp-00b4295,GCP,2026-05,343.5,48.4,23255417,2047.95,Cloud Spanner,Global transaction DB
+Mobile-Backend,kv-033d920,AZURE,2026-05,0.0,0.0,154804,0.43,Key Vault,Certificate store
+Finance-Systems,rs-07f1538,AWS,2026-05,228.8,660.7,0,1178.84,Redshift,Data warehouse cluster
+Internal-Tools,ec-0706217,AWS,2026-05,164.8,0.0,0,114.75,ElastiCache,Redis production cluster
+Analytics-Platform,vai-070f100,GCP,2026-05,76.5,0.0,0,383.18,Vertex AI,AutoML jobs
+Customer-Portal,sqldb-0262859,AZURE,2026-05,274.4,98.0,0,454.33,SQL Database,Standard S3 production
+Shared-Services,sb-0506723,AZURE,2026-05,218.8,0.0,3036535,159.8,Service Bus,Premium messaging
+Edge-Network,i-0327476,AWS,2026-05,160.5,0.0,0,541.06,EC2,m5.2xlarge batch processor
+Production-Main,app-08b7973,AZURE,2026-05,157.8,0.0,0,186.75,App Service,API app P2v3
+Marketing-Platform,cmon-0baf450,GCP,2026-05,0.0,0.0,7379314,55.93,Cloud Monitoring,Metrics and alerting
+Customer-Portal,ps-0405218,GCP,2026-05,0.0,0.0,19228788,226.05,Pub/Sub,Log forwarding
+Production-Secondary,csql-0b38645,GCP,2026-05,145.9,42.0,0,227.81,Cloud SQL,PostgreSQL primary
+Security-Ops,cr-0175685,GCP,2026-05,99.3,0.0,409110,85.17,Cloud Run,Image processor
+IoT-Platform,bq-0d52533,GCP,2026-05,0.0,1357.9,0,521.47,BigQuery,BI reporting views
+Analytics-Platform,eh-0d75846,AZURE,2026-05,161.0,0.0,6927241,72.2,Event Hubs,Standard throughput units
+Production-Main,blob-086a814,AZURE,2026-05,0.0,844.2,2217270,104.28,Blob Storage,Build artifacts
+Shared-Services,cosmos-05aa586,AZURE,2026-05,211.0,30.0,7346801,269.43,Cosmos DB,Event store
+Finance-Systems,gcs-022e492,GCP,2026-05,0.0,3299.3,1121705,96.74,Cloud Storage,Data lake bucket
+Compliance-Audit,ec-078e845,AWS,2026-05,215.8,0.0,0,159.35,ElastiCache,Redis production cluster
+Customer-Portal,gcf-026d273,GCP,2026-05,0.0,0.0,2982853,41.8,Cloud Functions,Auth handlers
+Compliance-Audit,rds-10d0202,AWS,2026-05,172.0,124.6,0,448.32,RDS,db.r5.xlarge PostgreSQL primary
+Production-Main,ecs-074b718,AWS,2026-05,143.0,0.0,0,244.05,ECS,Fargate worker cluster
+Production-Secondary,i-007e938,AWS,2026-05,345.6,0.0,0,1154.51,EC2,r5.2xlarge database server
+Customer-Portal,vm-1043820,AZURE,2026-05,312.6,0.0,0,96.35,Virtual Machines,B2s development VM
+Customer-Portal,vm-0d19441,AZURE,2026-05,171.3,0.0,0,104.57,Virtual Machines,D2s v3 utility server
+Customer-Portal,s3-0b03411,AWS,2026-05,0.0,6946.5,1340032,231.14,S3,Data lake raw zone
+Data-Science,csp-096a716,GCP,2026-05,196.0,27.6,13221759,1138.2,Cloud Spanner,Global transaction DB
+Marketing-Platform,gke-1060979,GCP,2026-05,1500.5,0.0,0,2934.8,GKE,GPU node pool
+DevOps-Central,blob-0eeb156,AZURE,2026-05,0.0,2955.9,1050347,148.01,Blob Storage,Data lake storage
+Production-Main,lam-0642919,AWS,2026-05,0.0,0.0,9879301,67.16,Lambda,Data transformer
+Mobile-Backend,vm-0d08853,AZURE,2026-05,161.9,0.0,0,194.43,Virtual Machines,D4s v3 CI runner
+Compliance-Audit,ses-08e6753,AWS,2026-05,0.0,0.0,434404,0.53,SES,Transactional email
+Edge-Network,ps-0791593,GCP,2026-05,0.0,0.0,14165006,173.46,Pub/Sub,Log forwarding
+Compliance-Audit,i-0954606,AWS,2026-05,313.3,0.0,0,269.69,EC2,m5.large monitoring server
+Production-Secondary,sqldb-006d367,AZURE,2026-05,204.1,14.2,0,42.02,SQL Database,Basic dev database
+Production-Secondary,sb-0b67850,AZURE,2026-05,0.0,0.0,7378646,17.81,Service Bus,Standard messaging
+IoT-Platform,cr-0ea8795,GCP,2026-05,122.2,0.0,992429,99.68,Cloud Run,Webhook handler
+Analytics-Platform,gcs-0597249,GCP,2026-05,0.0,613.6,309315,90.09,Cloud Storage,Model artifacts
+Edge-Network,s3-0c38314,AWS,2026-05,0.0,3646.8,36443,81.73,S3,Backup storage bucket
+Production-Secondary,sqldb-0afe717,AZURE,2026-05,135.5,49.2,0,228.23,SQL Database,Standard S3 production
+Internal-Tools,s3-0827332,AWS,2026-05,0.0,16.0,7550602,49.09,S3,Static website hosting
+DevOps-Central,ebs-0eed939,AWS,2026-05,0.0,181.0,0,107.16,EBS,io2 volumes database
+Analytics-Platform,kv-0e54871,AZURE,2026-05,0.0,0.0,644112,1.81,Key Vault,Secrets management
+Production-Secondary,ca-0d70255,GCP,2026-05,0.0,0.0,43036313,156.12,Cloud Armor,WAF policies
+Production-Secondary,vai-112f326,GCP,2026-05,180.3,0.0,0,911.15,Vertex AI,Training pipelines
+Customer-Portal,eh-0f06905,AZURE,2026-05,274.2,0.0,11746096,125.07,Event Hubs,Standard throughput units
+Internal-Tools,ec-04d3686,AWS,2026-05,126.7,0.0,0,89.49,ElastiCache,Redis production cluster
+DevOps-Central,aks-0f5d284,AZURE,2026-05,461.5,0.0,0,669.75,AKS,Staging K8s cluster
+Internal-Tools,ses-0971417,AWS,2026-05,0.0,0.0,1011097,1.21,SES,Transactional email
+Customer-Portal,s3-0739784,AWS,2026-05,0.0,8538.5,1702391,287.78,S3,Data lake raw zone
+QA-Testing,lam-04bb141,AWS,2026-05,0.0,0.0,1635838,11.28,Lambda,Image resizer
+Edge-Network,gke-0f9a884,GCP,2026-05,883.8,0.0,0,1693.04,GKE,ML training cluster

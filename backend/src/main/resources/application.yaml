@@ -5,15 +5,9 @@ spring:
   cloud:
     aws:
       s3:
-        endpoint: ${AWS_S3_ENDPOINT:http://billing-s3-mock:4566}
-        path-style-access-enabled: true
-      sqs:
-        endpoint: ${AWS_SQS_ENDPOINT:http://billing-s3-mock:4566}
+        bucket: ${BILLING_BUCKET:cloud-billing}
       region:
         static: ${AWS_REGION:us-east-1}
-      credentials:
-        access-key: ${AWS_ACCESS_KEY:test}
-        secret-key: ${AWS_SECRET_KEY:test}
   ai:
     model:
       chat: ${BLUEPRINT_AI_PROVIDER:google-genai}
@@ -96,7 +90,7 @@ billing-reader:
   batch-size: 1000
 trace-knowledge:
   folder-path: /trace-knowledge
-  bucket-name: trace-knowledge
+  bucket-name: ${TRACE_KNOWLEDGE_BUCKET:trace-knowledge}
   keys:
     - audit.md
     - cost-optimization-recommendations.md
@@ -105,7 +99,7 @@ trace-knowledge:
     - explain-spend-increase.md
     - general.md
 org-context:
-  bucket-name: cloud-billing
+  bucket-name: ${BILLING_BUCKET:cloud-billing}
   max-files: 5
 notification:
   service:
@@ -134,6 +128,16 @@ spring:
   config:
     activate:
       on-profile: dev
+  cloud:
+    aws:
+      s3:
+        endpoint: ${AWS_S3_ENDPOINT:http://billing-s3-mock:4566}
+        path-style-access-enabled: true
+      sqs:
+        endpoint: ${AWS_SQS_ENDPOINT:http://billing-s3-mock:4566}
+      credentials:
+        access-key: ${AWS_ACCESS_KEY:test}
+        secret-key: ${AWS_SECRET_KEY:test}
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/billingdb}
     username: ${SPRING_DATASOURCE_USERNAME:billing_app}
@@ -185,9 +189,9 @@ spring:
     activate:
       on-profile: prod
   datasource:
-    url: ${PROD_DB_URL}
-    username: ${PROD_DB_USERNAME}
-    password: ${PROD_DB_PASSWORD}
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: none
@@ -197,6 +201,11 @@ spring:
           batch_size: 500
         order_inserts: true
         order_updates: true
+database-config:
+  vector-db:
+    url: ${VECTOR_DB_URL:${SPRING_DATASOURCE_URL}}
+    username: ${VECTOR_DB_USERNAME:${SPRING_DATASOURCE_USERNAME}}
+    password: ${VECTOR_DB_PASSWORD:${SPRING_DATASOURCE_PASSWORD}}
 management:
   endpoints:
     web:
